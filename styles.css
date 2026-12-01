@@ -42,19 +42,7 @@ body {
     cursor: none;
 }
 /* Cinematic Letterbox Bars */
-body::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 9998;
-    border-top: 14px solid #000;
-    border-bottom: 14px solid #000;
-    box-sizing: border-box;
-}
+/* body::after bars removed for full-bleed hero */
 
 /* Color Temperature Breathing */
 @keyframes tempBreath {
