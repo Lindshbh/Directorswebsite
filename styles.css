@@ -548,6 +548,7 @@ img { max-width: 100%; display: block; }
     border-radius: 6px;
     overflow: hidden;
     cursor: none;
+    border: 1px solid rgba(232,228,223,0.08);
     transition: transform 0.6s var(--ease-nv), box-shadow 0.6s ease;
     opacity: 0;
     transform: translateY(20px);
@@ -1573,8 +1574,8 @@ img { max-width: 100%; display: block; }
     .filters {
         margin-bottom: 24px;
         gap: 6px;
-        justify-content: flex-start;
-        overflow-x: auto;
+        justify-content: center;
+        flex-wrap: wrap;
         flex-wrap: nowrap;
         padding-bottom: 8px;
         -webkit-overflow-scrolling: touch;
@@ -1997,6 +1998,7 @@ img { max-width: 100%; display: block; }
     border-radius: 8px;
     overflow: hidden;
     cursor: pointer;
+    border: 1px solid rgba(232,228,223,0.08);
 }
 .featured-card img {
     width: 100%;
