@@ -681,10 +681,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Loading screen
-window.addEventListener('load', () => {
+// Loading screen - fire immediately, don't wait for video
+document.addEventListener('DOMContentLoaded', () => {
     const ls = document.getElementById('loadingScreen');
     if (ls) {
-        setTimeout(() => ls.classList.add('fade-out'), 300);
-        setTimeout(() => ls.remove(), 1500);
+        setTimeout(() => ls.classList.add('fade-out'), 200);
+        setTimeout(() => ls.remove(), 1200);
     }
 });
