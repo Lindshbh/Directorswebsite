@@ -538,8 +538,8 @@ img { max-width: 100%; display: block; }
    ======================================== */
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
     padding: 0;
 }
 
@@ -548,7 +548,8 @@ img { max-width: 100%; display: block; }
     border-radius: 6px;
     overflow: hidden;
     cursor: none;
-    transition: transform 0.6s var(--ease-nv), box-shadow 0.6s ease;
+    border: 1px solid rgba(232,228,223,0.08);
+    transition: transform 0.6s var(--ease-nv), box-shadow 0.6s ease, border-color 0.3s ease;
     opacity: 0;
     transform: translateY(20px);
     animation: cardReveal 0.6s var(--ease-nv) forwards;
@@ -556,6 +557,7 @@ img { max-width: 100%; display: block; }
 .film-card:hover {
     transform: scale(1.03);
     box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    border-color: rgba(201,145,122,0.3);
 }
 
 .film-card img {
@@ -575,12 +577,12 @@ img { max-width: 100%; display: block; }
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 20px 16px 14px;
+    padding: 14px 12px 10px;
     background: linear-gradient(transparent, rgba(0,0,0,0.85));
 }
 .card-title {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 400;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -651,10 +653,10 @@ img { max-width: 100%; display: block; }
 
 /* Card grid responsive */
 @media (max-width: 900px) {
-    .card-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
 }
 @media (max-width: 550px) {
-    .card-grid { grid-template-columns: 1fr; gap: 12px; }
+    .card-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 }
 
 /* ========================================
@@ -1907,13 +1909,13 @@ img { max-width: 100%; display: block; }
 }
 .bio-block-inner {
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 170px 1fr;
     gap: 28px;
     align-items: start;
 }
 .bio-headshot {
-    width: 130px;
-    height: 180px;
+    width: 170px;
+    height: 230px;
     overflow: hidden;
     position: relative;
     background: #111;
