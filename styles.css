@@ -359,7 +359,7 @@ img { max-width: 100%; display: block; }
 }
 
 .filters .pill {
-    animation: revealUp 0.6s var(--ease-nv) both;
+    animation: revealUp 0.6s var(--ease-nv) backwards;
 }
 .filters .pill:nth-child(1) { animation-delay: 0.8s; }
 .filters .pill:nth-child(2) { animation-delay: 0.9s; }
