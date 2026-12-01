@@ -1785,13 +1785,19 @@ img { max-width: 100%; display: block; }
     position: relative;
     width: 100%;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
+    padding: 0 !important;
+    text-align: center;
 }
 .hero-fullbleed .hero-video {
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
     object-fit: cover;
+    max-width: none !important;
+    border-radius: 0 !important;
+    filter: brightness(0.55) !important;
 }
 .hero-fullbleed .reel-container { display: none; }
 .hero-fullbleed .hero-gradient {
@@ -2103,4 +2109,26 @@ img { max-width: 100%; display: block; }
     justify-content: center;
     gap: 24px;
     flex-wrap: wrap;
+}
+
+/* Mobile hero fixes */
+@media (max-width: 900px) {
+    .hero-fullbleed {
+        height: 100vh;
+        height: 100dvh;
+    }
+    .hero-fullbleed .hero-content {
+        padding-bottom: 100px;
+    }
+    .hero-name-large {
+        font-size: clamp(28px, 10vw, 48px) !important;
+    }
+    .hero-tagline-large {
+        font-size: 9px !important;
+        letter-spacing: 3px;
+    }
+    .hero-fullbleed .hero-quote {
+        font-size: 13px !important;
+        padding: 0 20px;
+    }
 }
