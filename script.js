@@ -57,6 +57,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const filmLinks = document.querySelectorAll('.film-card, .featured-card');
 
     filterBtns.forEach(btn => {
+        // Hover preview: dim non-matching cards
+        btn.addEventListener('mouseenter', () => {
+            const filter = btn.dataset.filter;
+            if (filter === 'all') return;
+            filmLinks.forEach(link => {
+                const cat = link.getAttribute('data-cat');
+                link.style.opacity = cat === filter ? '1' : '0.2';
+                link.style.transition = 'opacity 0.3s ease';
+            });
+        });
+        btn.addEventListener('mouseleave', () => {
+            filmLinks.forEach(link => {
+                link.style.opacity = '';
+            });
+        });
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
