@@ -915,19 +915,60 @@ img { max-width: 100%; display: block; }
     color: var(--text-muted);
     margin-bottom: 12px;
 }
-.bts-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
+/* Animated filmstrip */
+.filmstrip-track {
+    overflow: hidden;
+    margin: 0 -24px;
 }
-.bts-grid img {
-    width: 100%;
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    border-radius: 3px;
-    transition: opacity 0.6s var(--ease-nv);
+.filmstrip {
+    display: flex;
+    background: #111;
+    border-top: 22px solid #111;
+    border-bottom: 22px solid #111;
+    position: relative;
+    animation: filmScroll 24s linear infinite;
+    width: fit-content;
 }
-.bts-grid img:hover { opacity: 0.8; }
+.filmstrip:hover { animation-play-state: paused; }
+@keyframes filmScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.filmstrip::before, .filmstrip::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 200%;
+    height: 12px;
+    z-index: 2;
+    background: repeating-linear-gradient(90deg,
+        transparent 0px, transparent 10px,
+        #050505 10px, #050505 18px,
+        transparent 18px, transparent 28px
+    );
+}
+.filmstrip::before { top: -17px; }
+.filmstrip::after { bottom: -17px; }
+.film-frame {
+    flex: 0 0 280px;
+    height: 350px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a0a;
+    margin: 0 3px;
+}
+.film-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 0;
+    filter: grayscale(100%) contrast(1.05);
+    transition: filter 0.4s ease;
+}
+.film-frame:hover img { filter: grayscale(0%) contrast(1); }
 .about-links {
     display: flex;
     gap: 8px;
@@ -1173,9 +1214,7 @@ img { max-width: 100%; display: block; }
     color: var(--text);
 }
 
-.bts-clickable {
-    cursor: pointer;
-}
+/* bts-clickable removed - filmstrip replaces grid */
 
 /* ========================================
    RESPONSIVE
@@ -1193,9 +1232,6 @@ img { max-width: 100%; display: block; }
     .about-content {
         gap: 40px;
         padding: 44px 32px;
-    }
-    .bts-grid {
-        grid-template-columns: 1fr 1fr;
     }
 }
 
@@ -1632,10 +1668,6 @@ img { max-width: 100%; display: block; }
     .about-roles {
         justify-content: center;
     }
-    .bts-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 6px;
-    }
     .about-links {
         justify-content: center;
     }
@@ -1895,16 +1927,41 @@ img { max-width: 100%; display: block; }
 .bio-headshot {
     width: 220px;
     height: 300px;
-    border-radius: 6px;
     overflow: hidden;
-    border: 1px solid rgba(232,228,223,0.08);
+    position: relative;
+    background: #111;
+    border-radius: 0;
+    border-top: 22px solid #111;
+    border-bottom: 22px solid #111;
+    border-left: 6px solid #111;
+    border-right: 6px solid #111;
+    box-shadow: 0 0 0 1px rgba(201,145,122,0.25), 0 8px 32px rgba(0,0,0,0.5);
 }
+/* Sprocket holes */
+.bio-headshot::before, .bio-headshot::after {
+    content: '';
+    position: absolute;
+    left: 4px; right: 4px;
+    height: 10px;
+    z-index: 2;
+    background: repeating-linear-gradient(90deg,
+        transparent 0px, transparent 8px,
+        #050505 8px, #050505 16px,
+        transparent 16px, transparent 24px
+    );
+}
+.bio-headshot::before { top: -16px; }
+.bio-headshot::after { bottom: -16px; }
 .bio-headshot img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top center;
-    filter: brightness(0.9);
+    filter: grayscale(100%) contrast(1.05);
+    transition: filter 0.5s ease;
+}
+.bio-headshot:hover img {
+    filter: grayscale(0%) contrast(1);
 }
 .bio-text {
     padding-top: 8px;
@@ -2115,11 +2172,15 @@ img { max-width: 100%; display: block; }
 /* Mobile hero fixes */
 @media (max-width: 900px) {
     .hero-fullbleed {
-        height: 100vh;
-        height: 100dvh;
+        height: 60vh;
+        height: 60dvh;
+    }
+    .hero-fullbleed .hero-video {
+        object-fit: contain;
+        background: #050505;
     }
     .hero-fullbleed .hero-content {
-        padding-bottom: 100px;
+        padding-bottom: 24px;
     }
     .hero-name-large {
         font-size: clamp(28px, 10vw, 48px) !important;
