@@ -257,7 +257,7 @@ img { max-width: 100%; display: block; }
    PAGE CONTENT (scrollable)
    ======================================== */
 .page-content {
-    padding-top: 85px;
+    padding-top: 0;
     padding-bottom: 80px;
 }
 
@@ -1531,7 +1531,7 @@ img { max-width: 100%; display: block; }
 
     /* Page content */
     .page-content {
-        padding-top: 80px;
+        padding-top: 0;
         padding-bottom: 70px;
     }
 
@@ -1794,6 +1794,11 @@ img { max-width: 100%; display: block; }
     max-width: none !important;
     border-radius: 0 !important;
     filter: none !important;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+.hero-fullbleed .hero-video.video-ready {
+    opacity: 1;
 }
 .hero-fullbleed .reel-container { display: none; }
 .hero-fullbleed .hero-gradient {
