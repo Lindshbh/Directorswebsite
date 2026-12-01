@@ -690,15 +690,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Lazy-load hero video after page renders
+// Ensure hero video plays (iOS needs user interaction sometimes)
 document.addEventListener('DOMContentLoaded', () => {
     const heroVideo = document.getElementById('bgReelVideo');
     if (heroVideo) {
-        // Wait a beat for the page to paint, then load video
-        setTimeout(() => {
-            heroVideo.preload = 'auto';
-            heroVideo.load();
+        // Try to play immediately
+        heroVideo.play().catch(() => {});
+        // Also try on first user interaction (iOS often requires this)
+        const tryPlay = () => {
             heroVideo.play().catch(() => {});
-        }, 500);
+            document.removeEventListener('touchstart', tryPlay);
+            document.removeEventListener('scroll', tryPlay);
+            document.removeEventListener('click', tryPlay);
+        };
+        document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+        document.addEventListener('scroll', tryPlay, { once: true, passive: true });
+        document.addEventListener('click', tryPlay, { once: true });
     }
 });
