@@ -923,8 +923,8 @@ img { max-width: 100%; display: block; }
 .filmstrip {
     display: flex;
     background: #111;
-    border-top: 14px solid #111;
-    border-bottom: 14px solid #111;
+    border-top: 10px solid #111;
+    border-bottom: 10px solid #111;
     position: relative;
     animation: filmScroll 24s linear infinite;
     width: fit-content;
@@ -939,7 +939,7 @@ img { max-width: 100%; display: block; }
     position: absolute;
     left: 0;
     width: 200%;
-    height: 8px;
+    height: 6px;
     z-index: 2;
     background: repeating-linear-gradient(90deg,
         transparent 0px, transparent 10px,
@@ -947,11 +947,11 @@ img { max-width: 100%; display: block; }
         transparent 18px, transparent 28px
     );
 }
-.filmstrip::before { top: -11px; }
-.filmstrip::after { bottom: -11px; }
+.filmstrip::before { top: -8px; }
+.filmstrip::after { bottom: -8px; }
 .film-frame {
-    flex: 0 0 200px;
-    height: 240px;
+    flex: 0 0 160px;
+    height: 160px;
     padding: 6px;
     display: flex;
     align-items: center;
@@ -1920,29 +1920,29 @@ img { max-width: 100%; display: block; }
 }
 .bio-block-inner {
     display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 32px;
+    grid-template-columns: 130px 1fr;
+    gap: 28px;
     align-items: start;
 }
 .bio-headshot {
-    width: 160px;
-    height: 220px;
+    width: 130px;
+    height: 180px;
     overflow: hidden;
     position: relative;
     background: #111;
     border-radius: 0;
-    border-top: 22px solid #111;
-    border-bottom: 22px solid #111;
-    border-left: 6px solid #111;
-    border-right: 6px solid #111;
+    border-top: 14px solid #111;
+    border-bottom: 14px solid #111;
+    border-left: 4px solid #111;
+    border-right: 4px solid #111;
     box-shadow: 0 0 0 1px rgba(201,145,122,0.25), 0 8px 32px rgba(0,0,0,0.5);
 }
 /* Sprocket holes */
 .bio-headshot::before, .bio-headshot::after {
     content: '';
     position: absolute;
-    left: 4px; right: 4px;
-    height: 10px;
+    left: 2px; right: 2px;
+    height: 7px;
     z-index: 2;
     background: repeating-linear-gradient(90deg,
         transparent 0px, transparent 8px,
@@ -1950,8 +1950,8 @@ img { max-width: 100%; display: block; }
         transparent 16px, transparent 24px
     );
 }
-.bio-headshot::before { top: -16px; }
-.bio-headshot::after { bottom: -16px; }
+.bio-headshot::before { top: -11px; }
+.bio-headshot::after { bottom: -11px; }
 .bio-headshot img {
     width: 100%;
     height: 100%;
