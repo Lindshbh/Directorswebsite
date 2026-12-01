@@ -81,15 +81,16 @@
             <video id="bgReelVideo" class="hero-video" autoplay muted loop playsinline preload="none">
                 <source src="assets/bg-reel.mp4" type="video/mp4">
             </video>
-            <div class="hero-gradient"></div>
-            <div class="hero-content">
-                <div class="hero-name-large">Lindsay Hartley</div>
-                <div class="hero-tagline-large">29 Features &amp; 1 Series Directed &middot; 2020&mdash;Present</div>
-                <button class="sound-toggle" id="soundToggle" title="Toggle sound">
-                    <span class="sound-off">&#9834;</span>
-                </button>
-            </div>
+            <button class="sound-toggle" id="soundToggle" title="Toggle sound">
+                <span class="sound-off">&#9834; Sound</span>
+            </button>
         </section>
+
+        <!-- Name Block (below reel) -->
+        <div class="name-block">
+            <div class="hero-name-large">Lindsay Hartley</div>
+            <div class="hero-tagline-large">29 Features &amp; 1 Series Directed &middot; 2020&mdash;Present</div>
+        </div>
 
         <!-- Network Credits -->
         <div class="networks">
@@ -562,7 +563,7 @@
                 <h2>About</h2>
                 <div class="about-roles">
                     <a href="https://www.imdb.com/name/nm0005102/#director" target="_blank" rel="noopener" class="pill pill-active">Director</a>
-                    <button class="pill pill-active">Producer</button>
+                    <button class="pill pill-active" id="producerBtn">Producer</button>
                     <button class="pill pill-active" id="writerBtn">Writer</button>
                     <button class="pill pill-active" id="actressBtn">Actress</button>
                 </div>
@@ -615,7 +616,7 @@
     <div class="mini-overlay" id="writerOverlay">
         <button class="mini-overlay-close" id="writerClose">&times;</button>
         <div class="mini-overlay-content">
-            <h2>10 Produced Screenplays</h2>
+            <h2>12 Produced Screenplays</h2>
             <div class="credits-list">
                 <div class="credit-item"><span class="credit-title">Christmas in Clearwater</span><span class="credit-year">2026</span></div>
                 <div class="credit-item"><span class="credit-title">The Sweetest Christmas Date</span><span class="credit-year">2026</span></div>
@@ -649,6 +650,25 @@
             </div>
             <p class="credit-note">20+ Lifetime original movies as lead actress</p>
             <a href="https://www.imdb.com/name/nm0005102/#actress" target="_blank" rel="noopener" class="pill" style="margin-top:24px;">Full Credits on IMDb</a>
+        </div>
+    </div>
+
+    <!-- Producer Overlay -->
+    <div class="mini-overlay" id="producerOverlay">
+        <button class="mini-overlay-close" id="producerClose">&times;</button>
+        <div class="mini-overlay-content">
+            <h2>Producer Credits</h2>
+            <div class="credits-list">
+                <div class="credit-item"><span class="credit-title">Paranormal Nobodies</span><span class="credit-detail">Producer · 2023–Present</span></div>
+                <div class="credit-item"><span class="credit-title">Postcards from the Heart</span><span class="credit-detail">Producer · 2026</span></div>
+                <div class="credit-item"><span class="credit-title">Falling for a Killer</span><span class="credit-detail">Producer · 2023</span></div>
+                <div class="credit-item"><span class="credit-title">Murder at the Mansion</span><span class="credit-detail">Executive Producer · 2020</span></div>
+                <div class="credit-item"><span class="credit-title">Dying for a Baby</span><span class="credit-detail">Executive Producer · 2019</span></div>
+                <div class="credit-item"><span class="credit-title">Staged Killer</span><span class="credit-detail">Executive Producer · 2019</span></div>
+                <div class="credit-item"><span class="credit-title">Dying for the Crown</span><span class="credit-detail">Executive Producer · 2018</span></div>
+                <div class="credit-item"><span class="credit-title">Deadly Exchange</span><span class="credit-detail">Executive Producer · 2017</span></div>
+            </div>
+            <a href="https://www.imdb.com/name/nm0005102/" target="_blank" rel="noopener" class="pill" style="margin-top:24px;">Full Credits on IMDb</a>
         </div>
     </div>
 

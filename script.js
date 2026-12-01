@@ -350,10 +350,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     const writerOverlay = document.getElementById('writerOverlay');
     const actressOverlay = document.getElementById('actressOverlay');
+    const producerOverlay = document.getElementById('producerOverlay');
     const writerBtn = document.getElementById('writerBtn');
     const actressBtn = document.getElementById('actressBtn');
+    const producerBtn = document.getElementById('producerBtn');
     const writerClose = document.getElementById('writerClose');
     const actressClose = document.getElementById('actressClose');
+    const producerClose = document.getElementById('producerClose');
 
     if (writerBtn) {
         writerBtn.addEventListener('click', () => {
@@ -365,13 +368,21 @@ document.addEventListener('DOMContentLoaded', () => {
             actressOverlay.classList.add('open');
         });
     }
+    if (producerBtn) {
+        producerBtn.addEventListener('click', () => {
+            producerOverlay.classList.add('open');
+        });
+    }
     if (writerClose) {
         writerClose.addEventListener('click', () => writerOverlay.classList.remove('open'));
     }
     if (actressClose) {
         actressClose.addEventListener('click', () => actressOverlay.classList.remove('open'));
     }
-    [writerOverlay, actressOverlay].forEach(overlay => {
+    if (producerClose) {
+        producerClose.addEventListener('click', () => producerOverlay.classList.remove('open'));
+    }
+    [writerOverlay, actressOverlay, producerOverlay].forEach(overlay => {
         if (overlay) {
             overlay.addEventListener('click', (e) => {
                 if (e.target === overlay) overlay.classList.remove('open');
