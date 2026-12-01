@@ -689,3 +689,16 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => ls.remove(), 1200);
     }
 });
+
+// Lazy-load hero video after page renders
+document.addEventListener('DOMContentLoaded', () => {
+    const heroVideo = document.getElementById('bgReelVideo');
+    if (heroVideo) {
+        // Wait a beat for the page to paint, then load video
+        setTimeout(() => {
+            heroVideo.preload = 'auto';
+            heroVideo.load();
+            heroVideo.play().catch(() => {});
+        }, 500);
+    }
+});
