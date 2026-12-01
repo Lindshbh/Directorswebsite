@@ -13,29 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch(() => {});
 
     // ==========================================
-    // TYPEWRITER EFFECT
-    // ==========================================
-    const typewriterEl = document.getElementById('typewriterText');
-    if (typewriterEl) {
-        const quote = '"Every frame is a chance to tell the truth."';
-        let charIndex = 0;
-        setTimeout(() => {
-            const typeInterval = setInterval(() => {
-                typewriterEl.textContent = quote.substring(0, charIndex + 1);
-                charIndex++;
-                if (charIndex >= quote.length) {
-                    clearInterval(typeInterval);
-                    // Hide cursor after typing completes
-                    setTimeout(() => {
-                        const cursor = document.querySelector('.typewriter-cursor');
-                        if (cursor) cursor.style.display = 'none';
-                    }, 2000);
-                }
-            }, 60);
-        }, 800);
-    }
-
-    // ==========================================
     // STAGGERED TITLE ENTRANCE
     // ==========================================
     document.querySelectorAll('.film-card').forEach((card, i) => {
@@ -625,25 +602,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // TYPEWRITER CURSOR → FILM FRAME ICON
-    // ==========================================
-    const twCursor = document.querySelector('.typewriter-cursor');
-    if (twCursor) {
-        // After typewriter finishes (~4s), blink 3 times then transform
-        setTimeout(() => {
-            let blinks = 0;
-            const blinkInterval = setInterval(() => {
-                twCursor.style.opacity = twCursor.style.opacity === '0' ? '1' : '0';
-                blinks++;
-                if (blinks >= 6) {
-                    clearInterval(blinkInterval);
-                    twCursor.classList.add('done');
-                    twCursor.textContent = '🎬';
-                }
-            }, 300);
-        }, 5000);
-    }
-
     // ==========================================
     // EASTER EGG — Triple click name
     // ==========================================
@@ -678,16 +636,48 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-});
+    // ==========================================
+    // HOVER PREVIEW — cycle stills on card hover
+    // ==========================================
+    document.querySelectorAll('.film-card').forEach(card => {
+        const folder = card.getAttribute('data-folder');
+        if (!folder) return;
+        const img = card.querySelector('img');
+        if (!img) return;
+        const originalSrc = img.src;
+        let previewInterval = null;
+        let previewIndex = 0;
 
-// Loading screen
-// Loading screen - fire immediately, don't wait for video
-document.addEventListener('DOMContentLoaded', () => {
-    const ls = document.getElementById('loadingScreen');
-    if (ls) {
-        setTimeout(() => ls.classList.add('fade-out'), 200);
-        setTimeout(() => ls.remove(), 1200);
-    }
+        card.addEventListener('mouseenter', () => {
+            const entry = galleryData[folder];
+            if (!entry || !entry.images || entry.images.length < 2) return;
+            const images = entry.images;
+            const step = Math.max(1, Math.floor(images.length / 4));
+            const previews = [];
+            for (let i = 0; i < images.length && previews.length < 4; i += step) {
+                previews.push(images[i]);
+            }
+            previewIndex = 0;
+            previewInterval = setInterval(() => {
+                previewIndex = (previewIndex + 1) % previews.length;
+                img.style.opacity = '0.7';
+                setTimeout(() => {
+                    img.src = previews[previewIndex];
+                    img.style.opacity = '1';
+                }, 150);
+            }, 1200);
+        });
+
+        card.addEventListener('mouseleave', () => {
+            if (previewInterval) {
+                clearInterval(previewInterval);
+                previewInterval = null;
+            }
+            img.style.opacity = '';
+            img.src = originalSrc;
+        });
+    });
+
 });
 
 // Lazy-load hero video after page renders, then fade in
