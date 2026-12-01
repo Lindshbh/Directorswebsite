@@ -690,11 +690,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Ensure hero video plays and fades in smoothly
+// Lazy-load hero video after page renders, then fade in
 document.addEventListener('DOMContentLoaded', () => {
     const heroVideo = document.getElementById('bgReelVideo');
     if (heroVideo) {
-        // Fade in video once it has enough data to play
         const showVideo = () => {
             heroVideo.classList.add('video-ready');
         };
@@ -702,14 +701,18 @@ document.addEventListener('DOMContentLoaded', () => {
         heroVideo.addEventListener('canplay', () => {
             heroVideo.play().then(showVideo).catch(() => {});
         }, { once: true });
-        // Try to play immediately
-        heroVideo.play().then(showVideo).catch(() => {});
-        // Also try on first user interaction (iOS often requires this)
-        const tryPlay = () => {
+        // Start loading video after page paint
+        setTimeout(() => {
+            heroVideo.preload = 'auto';
+            heroVideo.load();
             heroVideo.play().then(showVideo).catch(() => {});
-            document.removeEventListener('touchstart', tryPlay);
-            document.removeEventListener('scroll', tryPlay);
-            document.removeEventListener('click', tryPlay);
+        }, 300);
+        // iOS: retry on first interaction
+        const tryPlay = () => {
+            if (!heroVideo.classList.contains('video-ready')) {
+                heroVideo.load();
+                heroVideo.play().then(showVideo).catch(() => {});
+            }
         };
         document.addEventListener('touchstart', tryPlay, { once: true, passive: true });
         document.addEventListener('scroll', tryPlay, { once: true, passive: true });
