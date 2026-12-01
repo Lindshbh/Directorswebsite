@@ -837,6 +837,7 @@ img { max-width: 100%; display: block; }
     margin: 0 32px 16px 0;
     border-radius: 4px;
     overflow: hidden;
+    border: 1px solid rgba(232, 228, 223, 0.15);
 }
 .about-photo img {
     width: 100%;
@@ -1911,27 +1912,10 @@ img { max-width: 100%; display: block; }
     position: relative;
     background: #111;
     border-radius: 0;
-    border-top: 14px solid #111;
-    border-bottom: 14px solid #111;
-    border-left: 4px solid #111;
-    border-right: 4px solid #111;
-    box-shadow: 0 0 0 1px rgba(201,145,122,0.25), 0 8px 32px rgba(0,0,0,0.5);
+    border: 1px solid rgba(232, 228, 223, 0.12);
 }
-/* Sprocket holes */
-.bio-headshot::before, .bio-headshot::after {
-    content: '';
-    position: absolute;
-    left: 2px; right: 2px;
-    height: 7px;
-    z-index: 2;
-    background: repeating-linear-gradient(90deg,
-        transparent 0px, transparent 8px,
-        #050505 8px, #050505 16px,
-        transparent 16px, transparent 24px
-    );
-}
-.bio-headshot::before { top: -11px; }
-.bio-headshot::after { bottom: -11px; }
+/* Sprocket holes removed */
+.bio-headshot::before, .bio-headshot::after { display: none; }
 .bio-headshot img {
     width: 100%;
     height: 100%;
@@ -2123,14 +2107,8 @@ img { max-width: 100%; display: block; }
         width: 100px;
         height: 140px;
         margin: 0 auto;
-        border-top: 8px solid #111;
-        border-bottom: 8px solid #111;
-        border-left: 3px solid #111;
-        border-right: 3px solid #111;
+        border: 1px solid rgba(232, 228, 223, 0.12);
     }
-    .bio-headshot::before, .bio-headshot::after { height: 4px; }
-    .bio-headshot::before { top: -6px; }
-    .bio-headshot::after { bottom: -6px; }
     .bio-text p { font-size: 13px; line-height: 1.6; }
     .bio-stats {
         justify-content: center;
