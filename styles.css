@@ -903,7 +903,7 @@ img { max-width: 100%; display: block; }
     animation: filmScroll 24s linear infinite;
     width: fit-content;
 }
-.filmstrip:hover { animation-play-state: paused; }
+/* filmstrip keeps scrolling even on hover/touch */
 @keyframes filmScroll {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
@@ -1641,6 +1641,7 @@ img { max-width: 100%; display: block; }
     }
     .about-roles {
         justify-content: flex-start;
+        flex-wrap: wrap;
     }
     .about-links {
         justify-content: flex-start;
