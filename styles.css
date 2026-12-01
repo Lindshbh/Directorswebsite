@@ -1879,9 +1879,7 @@ img { max-width: 100%; display: block; }
 
 /* Hide old top-bar when hero is full-bleed */
 .top-bar-hidden {
-    opacity: 0;
-    pointer-events: none;
-    position: absolute;
+    display: none !important;
 }
 
 /* Hide old scroll-arrow and director-statement (now in hero) */
@@ -2105,10 +2103,12 @@ img { max-width: 100%; display: block; }
 
 /* Elevated footer */
 .bottom-bar-elevated {
+    position: static !important;
     flex-direction: column;
     padding: 48px 24px 32px;
     gap: 0;
     border-top: 1px solid rgba(232,228,223,0.04);
+    background: var(--bg) !important;
 }
 .footer-links-row {
     display: flex;
