@@ -923,8 +923,8 @@ img { max-width: 100%; display: block; }
 .filmstrip {
     display: flex;
     background: #111;
-    border-top: 22px solid #111;
-    border-bottom: 22px solid #111;
+    border-top: 14px solid #111;
+    border-bottom: 14px solid #111;
     position: relative;
     animation: filmScroll 24s linear infinite;
     width: fit-content;
@@ -939,7 +939,7 @@ img { max-width: 100%; display: block; }
     position: absolute;
     left: 0;
     width: 200%;
-    height: 12px;
+    height: 8px;
     z-index: 2;
     background: repeating-linear-gradient(90deg,
         transparent 0px, transparent 10px,
@@ -947,11 +947,11 @@ img { max-width: 100%; display: block; }
         transparent 18px, transparent 28px
     );
 }
-.filmstrip::before { top: -17px; }
-.filmstrip::after { bottom: -17px; }
+.filmstrip::before { top: -11px; }
+.filmstrip::after { bottom: -11px; }
 .film-frame {
-    flex: 0 0 280px;
-    height: 350px;
+    flex: 0 0 200px;
+    height: 240px;
     padding: 6px;
     display: flex;
     align-items: center;
@@ -1914,19 +1914,19 @@ img { max-width: 100%; display: block; }
 
 /* ---- Bio Block ---- */
 .bio-block {
-    padding: 80px clamp(24px, 5vw, 80px) 40px;
+    padding: 40px clamp(24px, 5vw, 80px) 20px;
     max-width: 1100px;
     margin: 0 auto;
 }
 .bio-block-inner {
     display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 48px;
+    grid-template-columns: 160px 1fr;
+    gap: 32px;
     align-items: start;
 }
 .bio-headshot {
-    width: 220px;
-    height: 300px;
+    width: 160px;
+    height: 220px;
     overflow: hidden;
     position: relative;
     background: #111;
@@ -1988,14 +1988,14 @@ img { max-width: 100%; display: block; }
 }
 .bio-stats {
     display: flex;
-    gap: 40px;
-    margin-top: 28px;
-    padding-top: 24px;
+    gap: 32px;
+    margin-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid rgba(232,228,223,0.06);
 }
 .bio-stat-num {
     font-family: var(--font-serif);
-    font-size: 28px;
+    font-size: 22px;
     color: var(--accent);
 }
 .bio-stat-label {
@@ -2011,9 +2011,9 @@ img { max-width: 100%; display: block; }
 .featured-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    padding: 0 clamp(24px, 5vw, 80px) 20px;
-    max-width: 1400px;
+    gap: 14px;
+    padding: 0 clamp(24px, 5vw, 80px) 14px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 .featured-card {
@@ -2024,7 +2024,7 @@ img { max-width: 100%; display: block; }
 }
 .featured-card img {
     width: 100%;
-    aspect-ratio: 16/9;
+    aspect-ratio: 2.2/1;
     object-fit: cover;
     display: block;
     filter: brightness(0.6);
@@ -2037,7 +2037,7 @@ img { max-width: 100%; display: block; }
 .featured-overlay {
     position: absolute;
     bottom: 0; left: 0; right: 0;
-    padding: 28px 24px 20px;
+    padding: 20px 18px 14px;
     background: linear-gradient(transparent, rgba(0,0,0,0.85));
 }
 .featured-label {
