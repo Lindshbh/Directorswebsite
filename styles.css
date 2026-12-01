@@ -897,9 +897,9 @@ img { max-width: 100%; display: block; }
 }
 .filmstrip {
     display: flex;
-    background: #111;
-    border-top: 8px solid #111;
-    border-bottom: 8px solid #111;
+    background: #1a1a1a;
+    border-top: 8px solid #1a1a1a;
+    border-bottom: 8px solid #1a1a1a;
     position: relative;
     animation: filmScroll 24s linear infinite;
     width: fit-content;
@@ -918,7 +918,7 @@ img { max-width: 100%; display: block; }
     z-index: 2;
     background: repeating-linear-gradient(90deg,
         transparent 0px, transparent 10px,
-        #050505 10px, #050505 18px,
+        #080808 10px, #080808 18px,
         transparent 18px, transparent 28px
     );
 }
@@ -931,7 +931,7 @@ img { max-width: 100%; display: block; }
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0a0a0a;
+    background: #141414;
     margin: 0 3px;
 }
 .film-frame img {
