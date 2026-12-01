@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="B12xzgAbuSMacam5lNZ_vSgo4WaCo50OIud4ICHtM-4" />
     <title>Lindsay Hartley — Director & Writer</title>
-    <meta name="description" content="Lindsay Hartley — Director of 30+ features for Lifetime, Hulu, Tubi, Crackle, and QVC+. Writer of 10 produced screenplays. Actress with 2,000+ episodes of television including Passions, General Hospital, Days of Our Lives, and All My Children.">
+    <meta name="description" content="Lindsay Hartley — Director of 30+ features for Lifetime, Hulu, Tubi, Crackle, and QVC+. Writer of 12 produced screenplays. Actress with 2,000+ episodes of television including Passions, General Hospital, Days of Our Lives, and All My Children.">
     <meta name="keywords" content="Lindsay Hartley, director, filmmaker, Lifetime movies, Hulu, Tubi, Crackle, writer, actress, Passions, General Hospital, thriller director, female director, TV movie director">
     <meta name="author" content="Lindsay Hartley">
     <link rel="canonical" href="https://lindsaynhartley.com/">
     <meta property="og:title" content="Lindsay Hartley — Director & Writer">
-    <meta property="og:description" content="Director of 30+ features for Lifetime, Hulu, Tubi, Crackle. Writer of 10 produced screenplays. 2,000+ episodes of television.">
+    <meta property="og:description" content="Director of 30+ features for Lifetime, Hulu, Tubi, Crackle. Writer of 12 produced screenplays. 2,000+ episodes of television.">
     <meta property="og:image" content="https://lindsaynhartley.com/assets/Headshots/091A3182chosen.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
       "url": "https://lindsaynhartley.com",
       "image": "https://lindsaynhartley.com/assets/Headshots/091A3182chosen.jpg",
       "jobTitle": "Director",
-      "description": "Director of 30+ features for Lifetime, Hulu, Tubi, Crackle, and QVC+. Writer of 10 produced screenplays. Actress with 2,000+ episodes of television.",
+      "description": "Director of 30+ features for Lifetime, Hulu, Tubi, Crackle, and QVC+. Writer of 12 produced screenplays. Actress with 2,000+ episodes of television.",
       "sameAs": [
         "https://www.imdb.com/name/nm0005102/",
         "https://www.instagram.com/lindsaynhartley/",
@@ -54,42 +54,21 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
       /* Prevent white flash before CSS loads */
       html, body { background: #050505; margin: 0; }
     </style>
     <meta name="theme-color" content="#050505">
-    <link rel="stylesheet" href="styles.css?v=96">
+    <link rel="stylesheet" href="styles.css?v=213">
 </head>
 <body>
-
-    <!-- Camera Iris Opening -->
-    <div class="iris-overlay" id="irisOverlay">
-        <div class="iris-stills" id="irisStills">
-            <img class="iris-still active" src="assets/The Romeo and Juliet Killers/still_2.jpg" alt="">
-            <img class="iris-still" src="assets/Tempted/still_1.jpg" alt="">
-            <img class="iris-still" src="assets/Deadly Debutante/IMG_2925.jpg" alt="">
-            <img class="iris-still" src="assets/Postcards from the Heart/IMG_5601.jpeg" alt="">
-        </div>
-        <svg class="iris-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-            <path id="irisPath" fill="#0c100e" fill-rule="evenodd"
-                  d="M-10,-10 H110 V110 H-10 Z M50,50 L50,50 Z"/>
-            <circle id="irisRing" cx="50" cy="50" r="0"
-                    fill="none" stroke="rgba(120,100,85,0.2)" stroke-width="0.4"/>
-            <g id="irisEdges" opacity="0.3">
-                <line class="iris-edge"/><line class="iris-edge"/>
-                <line class="iris-edge"/><line class="iris-edge"/>
-                <line class="iris-edge"/><line class="iris-edge"/>
-            </g>
-        </svg>
-    </div>
 
     <!-- Custom Cursor -->
     <div class="cursor" id="cursor"></div>
 
-    <!-- Top Bar -->
-    <header class="top-bar">
+    <!-- Top Bar (hidden, name now in hero) -->
+    <header class="top-bar top-bar-hidden">
         <span class="top-name">Lindsay Hartley</span>
         <span class="tagline">30 Features Directed · 2020—Present</span>
     </header>
@@ -97,23 +76,21 @@
     <!-- Page Content (scrollable) -->
     <div class="page-content">
 
-        <!-- Hero Section: Quote + Reel -->
-        <section class="hero">
-            <div class="director-statement">
-                <span id="typewriterText"></span><span class="typewriter-cursor">|</span>
-            </div>
-            <div class="reel-container">
-                <video id="bgReelVideo" autoplay muted loop playsinline>
-                    <source src="assets/bg-reel.mp4" type="video/mp4">
-                </video>
-            </div>
+        <!-- Hero Section: Full-Bleed Reel -->
+        <section class="hero hero-fullbleed">
+            <video id="bgReelVideo" class="hero-video" autoplay muted loop playsinline preload="none">
+                <source src="assets/bg-reel.mp4" type="video/mp4">
+            </video>
             <button class="sound-toggle" id="soundToggle" title="Toggle sound">
                 <span class="sound-off">&#9834; Sound</span>
             </button>
         </section>
 
-        <!-- Scroll Indicator -->
-        <div class="scroll-arrow">&#8595;</div>
+        <!-- Name Block (below reel) -->
+        <div class="name-block">
+            <div class="hero-name-large">Lindsay Hartley</div>
+            <div class="hero-tagline-large">29 Features &amp; 1 Series Directed &middot; 2020&mdash;Present</div>
+        </div>
 
         <!-- Network Credits -->
         <div class="networks">
@@ -128,6 +105,25 @@
             <span>QVC+</span>
         </div>
 
+        <!-- Bio Block -->
+        <section class="bio-block">
+            <div class="bio-block-inner">
+                <div class="bio-headshot">
+                    <img src="assets/Headshots/091A3182chosen.jpg" alt="Lindsay Hartley">
+                </div>
+                <div class="bio-text">
+                    <div class="bio-label">About the Director</div>
+                    <p>Most directors come to the job from one discipline. <strong>Lindsay Hartley came from all of them.</strong> On Broadway at eighteen, a lead on network television for over two decades, and a produced screenwriter, she has directed twenty-nine features for Lifetime, Hulu, Amazon, and Tubi.</p>
+                    <div class="bio-stats">
+                        <div class="bio-stat"><div class="bio-stat-num">29</div><div class="bio-stat-label">Features Directed</div></div>
+                        <div class="bio-stat"><div class="bio-stat-num">1</div><div class="bio-stat-label">Series</div></div>
+                        <div class="bio-stat"><div class="bio-stat-num">12</div><div class="bio-stat-label">Produced Screenplays</div></div>
+                        <div class="bio-stat"><div class="bio-stat-num">2,000+</div><div class="bio-stat-label">Episodes of Television</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Films Section -->
         <section class="films-section">
             <!-- Category Filters -->
@@ -140,56 +136,403 @@
                 <button class="pill" data-filter="series">Series</button>
             </div>
 
-            <!-- Film List -->
-            <div class="film-grid" id="filmGrid">
-                <div class="film-col">
-                    <div class="film-item"><a href="#" class="film-link" data-cat="series" data-img="assets/Paranormal Nobodies/Screen Shot 2023-02-24 at 8.12.59 AM.jpeg" data-folder="Paranormal Nobodies">Paranormal Nobodies <span class="year">2023</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/The Lies We Bury/IMG_1520.jpg" data-folder="The Lies We Bury">The Lies We Bury <span class="year">2025</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/The Romeo and Juliet Killers/still_2.jpg" data-folder="The Romeo and Juliet Killers">The Romeo &amp; Juliet Killers <span class="year">2022</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Tempted/still_1.jpg" data-folder="Tempted">Tempted <span class="year">2025</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Her Fiances Double Life/IMG_3834.jpeg" data-folder="Her Fiances Double Life">Her Fiance's Double Life <span class="year">2023</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Vacation Home Nightmare/Screen Shot 2022-09-11 at 4.26.46 PM.jpg" data-folder="Vacation Home Nightmare">Vacation Home Nightmare <span class="year">2023</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Don't Breathe a Word/IMG_2841.jpg" data-folder="Don't Breathe a Word">Don't Breathe a Word <span class="year">2026</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Secrets in the Sisterhood/Screenshot 2026-04-06 at 8.00.01 PM.jpg" data-folder="Secrets in the Sisterhood">Secrets in the Sisterhood <span class="year">2025</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Dressed to Kill/IMG_0555.PNG" data-folder="Dressed to Kill">Dressed to Kill <span class="year">2025</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Secrets of an Influencer/IMG_1040.jpeg" data-folder="Secrets of an Influencer">Secrets of an Influencer <span class="year">2024</span></a><div class="inline-preview"></div></div>
+            <!-- Featured Projects -->
+            <div class="featured-row">
+                <div class="featured-card" data-cat="holiday" data-folder="Christmas in Clearwater">
+                    <img src="assets/Christmas in Clearwater/cic_still_13.jpg" alt="Christmas in Clearwater">
+                    <div class="featured-overlay">
+                        <div class="featured-label">Latest</div>
+                        <div class="featured-title">Christmas in Clearwater</div>
+                        <div class="featured-meta">
+                            <span class="featured-year">2027</span>
+                            <span class="featured-cat cat-holiday">Holiday</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="film-col">
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/In Love With My Partners Wife/IMG_2695.jpeg" data-folder="In Love With My Partners Wife">In Love With My Partner's Wife <span class="year">2022</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Deadly Debutante/IMG_2925.jpg" data-folder="Deadly Debutante">Deadly Debutante <span class="year">2021</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Trapped by My Sugar Daddy/IMG_1900.jpeg" data-folder="Trapped by My Sugar Daddy">Trapped by My Sugar Daddy <span class="year">2022</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/What the Nanny Saw/Screen Shot 2022-02-04 at 2.04.32 PM.jpeg" data-folder="What the Nanny Saw">What the Nanny Saw <span class="year">2022</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Killer Ambition/new_1.jpg" data-folder="Killer Ambition">Killer Ambition <span class="year">2021</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Sinister Cover Up/Screen Shot 2022-04-04 at 8.27.29 AM.jpeg" data-folder="Sinister Cover Up">Sinister Cover Up <span class="year">2022</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller">Bodyguard Seduction <span class="year">2022</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Forgotten Abduction/R3LX_SDI_20190619_152418.jpg" data-folder="Forgotten Abduction">Forgotten Abduction <span class="year">2020</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="thriller" data-img="assets/Beware the Night Nurse/IMG_0050.jpg" data-folder="Beware the Night Nurse">Beware the Night Nurse <span class="year">2023</span></a><div class="inline-preview"></div></div>
-                </div>
-                <div class="film-col">
-                    <div class="film-item"><a href="#" class="film-link" data-cat="romance" data-folder="The Boxer and the Butterfly">The Boxer and the Butterfly <span class="year">2023</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="romance" data-img="assets/Dare to Say Yes/Screenshot 2026-04-06 at 8.06.08 PM.jpg" data-folder="Dare to Say Yes">Dare to Say Yes <span class="year">2023</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="romance" data-img="assets/Sweet Maple Romance/still_2.jpg" data-folder="Sweet Maple Romance">Sweet Maple Romance <span class="year">2021</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="romance" data-img="assets/Postcards from the Heart/IMG_5601.jpeg" data-folder="Postcards from the Heart">Postcards from the Heart <span class="year">2026</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="holiday" data-img="assets/A Christmas Frequency/IMG_0299.jpg" data-folder="A Christmas Frequency">A Christmas Frequency <span class="year">2023</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="holiday" data-folder="The Recipe Files">The Recipe Files <span class="year">2023</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="holiday" data-folder="Christmas on Repeat">Christmas on Repeat <span class="year">2022</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="holiday">A Taste of Christmas <span class="year">2026</span><span class="coming-soon">In Post</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="holiday">A Great Chocolate Date <span class="year">2026</span><span class="coming-soon">In Post</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="holiday">The Christmas Mom <span class="year">2026</span><span class="coming-soon">In Post</span></a><div class="inline-preview"></div></div>
-                    <div class="film-item"><a href="#" class="film-link" data-cat="holiday">Christmas in Clearwater <span class="year">2026</span><span class="coming-soon">In Post</span></a><div class="inline-preview"></div></div>
+                <div class="featured-card" data-cat="series" data-folder="Paranormal Nobodies">
+                    <img src="assets/Paranormal Nobodies/pn_add_06.png" alt="Paranormal Nobodies">
+                    <div class="featured-overlay">
+                        <div class="featured-label">Latest</div>
+                        <div class="featured-title">Paranormal Nobodies</div>
+                        <div class="featured-meta">
+                            <span class="featured-year">2023&ndash;Present</span>
+                            <span class="featured-cat cat-series">Series</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            <!-- Section Divider -->
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <span class="divider-label">All Projects</span>
+                <div class="divider-line"></div>
+            </div>
+
+            <!-- Film List -->
+            <div class="card-grid" id="filmGrid">
+                    
+                    <div class="film-card" data-cat="series" data-folder="Paranormal Nobodies">
+                        <img src="assets/Paranormal Nobodies/pn_add_06.png" alt="Paranormal Nobodies">
+                        <div class="card-overlay">
+                            <div class="card-title">Paranormal Nobodies</div>
+                            <div class="card-meta">
+                                <span class="card-year">2023–Present</span>
+                                <span class="card-cat cat-series">Series</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Don't Breathe a Word">
+                        <img src="assets/Don't Breathe a Word/IMG_2841.jpg" alt="Don’t Breathe a Word">
+                        <div class="card-overlay">
+                            <div class="card-title">Don’t Breathe a Word</div>
+                            <div class="card-meta">
+                                <span class="card-year">2026</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="The Lies We Bury">
+                        <img src="assets/The Lies We Bury/IMG_1520.jpg" alt="The Lies We Bury">
+                        <div class="card-overlay">
+                            <div class="card-title">The Lies We Bury</div>
+                            <div class="card-meta">
+                                <span class="card-year">2025</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Tempted">
+                        <img src="assets/Tempted/still_7.jpg" alt="Tempted">
+                        <div class="card-overlay">
+                            <div class="card-title">Tempted</div>
+                            <div class="card-meta">
+                                <span class="card-year">2025</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Secrets in the Sisterhood">
+                        <img src="assets/Secrets in the Sisterhood/Screenshot 2026-04-06 at 8.00.01 PM.jpg" alt="Secrets in the Sisterhood">
+                        <div class="card-overlay">
+                            <div class="card-title">Secrets in the Sisterhood</div>
+                            <div class="card-meta">
+                                <span class="card-year">2025</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Dressed to Kill">
+                        <img src="assets/Dressed to Kill/IMG_0555.PNG" alt="Dressed to Kill">
+                        <div class="card-overlay">
+                            <div class="card-title">Dressed to Kill</div>
+                            <div class="card-meta">
+                                <span class="card-year">2025</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Secrets of an Influencer">
+                        <img src="assets/Secrets of an Influencer/IMG_1040.jpeg" alt="Secrets of an Influencer">
+                        <div class="card-overlay">
+                            <div class="card-title">Secrets of an Influencer</div>
+                            <div class="card-meta">
+                                <span class="card-year">2024</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Her Fiances Double Life">
+                        <img src="assets/Her Fiances Double Life/IMG_3848.jpeg" alt="Her Fiance’s Double Life">
+                        <div class="card-overlay">
+                            <div class="card-title">Her Fiance’s Double Life</div>
+                            <div class="card-meta">
+                                <span class="card-year">2023</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Vacation Home Nightmare">
+                        <img src="assets/Vacation Home Nightmare/Screen Shot 2022-09-11 at 4.26.46 PM.jpg" alt="Vacation Home Nightmare">
+                        <div class="card-overlay">
+                            <div class="card-title">Vacation Home Nightmare</div>
+                            <div class="card-meta">
+                                <span class="card-year">2023</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Beware the Night Nurse">
+                        <img src="assets/Beware the Night Nurse/IMG_0050.jpg" alt="Beware the Night Nurse">
+                        <div class="card-overlay">
+                            <div class="card-title">Beware the Night Nurse</div>
+                            <div class="card-meta">
+                                <span class="card-year">2023</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="The Romeo and Juliet Killers">
+                        <img src="assets/The Romeo and Juliet Killers/still_2.jpg" alt="The Romeo &amp; Juliet Killers">
+                        <div class="card-overlay">
+                            <div class="card-title">The Romeo &amp; Juliet Killers</div>
+                            <div class="card-meta">
+                                <span class="card-year">2022</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="In Love With My Partners Wife">
+                        <img src="assets/In Love With My Partners Wife/IMG_2695.jpeg" alt="In Love With My Partner’s Wife">
+                        <div class="card-overlay">
+                            <div class="card-title">In Love With My Partner’s Wife</div>
+                            <div class="card-meta">
+                                <span class="card-year">2022</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Trapped by My Sugar Daddy">
+                        <img src="assets/Trapped by My Sugar Daddy/IMG_1921.JPG" alt="Trapped by My Sugar Daddy">
+                        <div class="card-overlay">
+                            <div class="card-title">Trapped by My Sugar Daddy</div>
+                            <div class="card-meta">
+                                <span class="card-year">2022</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="What the Nanny Saw">
+                        <img src="assets/What the Nanny Saw/Screen Shot 2022-02-04 at 2.04.32 PM.jpeg" alt="What the Nanny Saw">
+                        <div class="card-overlay">
+                            <div class="card-title">What the Nanny Saw</div>
+                            <div class="card-meta">
+                                <span class="card-year">2022</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Sinister Cover Up">
+                        <img src="assets/Sinister Cover Up/Screen Shot 2022-04-06 at 7.54.42 AM.jpeg" alt="Sinister Cover Up">
+                        <div class="card-overlay">
+                            <div class="card-title">Sinister Cover Up</div>
+                            <div class="card-meta">
+                                <span class="card-year">2022</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Bodyguard Seduction">
+                        <img src="assets/Bodyguard Seduction/KillerA.jpeg" alt="Bodyguard Seduction">
+                        <div class="card-overlay">
+                            <div class="card-title">Bodyguard Seduction</div>
+                            <div class="card-meta">
+                                <span class="card-year">2022</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Deadly Debutante">
+                        <img src="assets/Deadly Debutante/IMG_2975.PNG" alt="Deadly Debutante">
+                        <div class="card-overlay">
+                            <div class="card-title">Deadly Debutante</div>
+                            <div class="card-meta">
+                                <span class="card-year">2021</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Killer Ambition">
+                        <img src="assets/Killer Ambition/new_1.jpg" alt="Killer Ambition">
+                        <div class="card-overlay">
+                            <div class="card-title">Killer Ambition</div>
+                            <div class="card-meta">
+                                <span class="card-year">2021</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="thriller" data-folder="Forgotten Abduction">
+                        <img src="assets/Forgotten Abduction/still_21.jpg" alt="Forgotten Abduction">
+                        <div class="card-overlay">
+                            <div class="card-title">Forgotten Abduction</div>
+                            <div class="card-meta">
+                                <span class="card-year">2020</span>
+                                <span class="card-cat cat-thriller">Thriller</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="romance" data-folder="Postcards from the Heart">
+                        <img src="assets/Postcards from the Heart/IMG_5601.jpeg" alt="Postcards from the Heart">
+                        <div class="card-overlay">
+                            <div class="card-title">Postcards from the Heart</div>
+                            <div class="card-meta">
+                                <span class="card-year">2026</span>
+                                <span class="card-cat cat-romance">Romance</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="romance" data-folder="The Boxer and the Butterfly">
+                        <img src="assets/The Boxer and the Butterfly/still_3.jpg" alt="The Boxer and the Butterfly">
+                        <div class="card-overlay">
+                            <div class="card-title">The Boxer and the Butterfly</div>
+                            <div class="card-meta">
+                                <span class="card-year">2023</span>
+                                <span class="card-cat cat-romance">Romance</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="romance" data-folder="Dare to Say Yes">
+                        <img src="assets/Dare to Say Yes/Screenshot 2026-04-06 at 8.06.08 PM.jpg" alt="Dare to Say Yes">
+                        <div class="card-overlay">
+                            <div class="card-title">Dare to Say Yes</div>
+                            <div class="card-meta">
+                                <span class="card-year">2023</span>
+                                <span class="card-cat cat-romance">Romance</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="romance" data-folder="Sweet Maple Romance">
+                        <img src="assets/Sweet Maple Romance/IMG_8006.jpeg" alt="Sweet Maple Romance">
+                        <div class="card-overlay">
+                            <div class="card-title">Sweet Maple Romance</div>
+                            <div class="card-meta">
+                                <span class="card-year">2021</span>
+                                <span class="card-cat cat-romance">Romance</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="holiday" data-folder="A Taste of Christmas">
+                        <img src="assets/A Taste of Christmas/toc_add_01.jpg" alt="A Taste of Christmas">
+                        <div class="card-overlay">
+                            <div class="card-title">A Taste of Christmas</div>
+                            <div class="card-meta">
+                                <span class="card-year">2027</span>
+                                <span class="card-cat cat-holiday">Holiday</span>
+                                <span class="card-post">In Post</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="holiday" data-folder="The Sweetest Christmas Date">
+                        <img src="assets/The Sweetest Christmas Date/tgccd_add_03.jpg" alt="The Sweetest Christmas Date">
+                        <div class="card-overlay">
+                            <div class="card-title">The Sweetest Christmas Date</div>
+                            <div class="card-meta">
+                                <span class="card-year">2027</span>
+                                <span class="card-cat cat-holiday">Holiday</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="holiday" data-folder="An Unexpected Christmas Plan">
+                        <img src="assets/An Unexpected Christmas Plan/still_12.jpeg" alt="An Unexpected Christmas Plan">
+                        <div class="card-overlay">
+                            <div class="card-title">An Unexpected Christmas Plan</div>
+                            <div class="card-meta">
+                                <span class="card-year">2026</span>
+                                <span class="card-cat cat-holiday">Holiday</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="holiday" data-folder="Christmas in Clearwater">
+                        <img src="assets/Christmas in Clearwater/cic_still_13.jpg" alt="Christmas in Clearwater">
+                        <div class="card-overlay">
+                            <div class="card-title">Christmas in Clearwater</div>
+                            <div class="card-meta">
+                                <span class="card-year">2027</span>
+                                <span class="card-cat cat-holiday">Holiday</span>
+                                <span class="card-post">In Post</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="holiday" data-folder="A Christmas Frequency">
+                        <img src="assets/A Christmas Frequency/IMG_0299.jpg" alt="A Christmas Frequency">
+                        <div class="card-overlay">
+                            <div class="card-title">A Christmas Frequency</div>
+                            <div class="card-meta">
+                                <span class="card-year">2023</span>
+                                <span class="card-cat cat-holiday">Holiday</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="holiday" data-folder="The Recipe Files">
+                        <img src="assets/The Recipe Files/IMG_9791.PNG" alt="The Recipe Files">
+                        <div class="card-overlay">
+                            <div class="card-title">The Recipe Files</div>
+                            <div class="card-meta">
+                                <span class="card-year">2023</span>
+                                <span class="card-cat cat-holiday">Holiday</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="film-card" data-cat="holiday" data-folder="Christmas on Repeat">
+                        <img src="assets/Christmas on Repeat/new_18.jpg" alt="Christmas on Repeat">
+                        <div class="card-overlay">
+                            <div class="card-title">Christmas on Repeat</div>
+                            <div class="card-meta">
+                                <span class="card-year">2022</span>
+                                <span class="card-cat cat-holiday">Holiday</span>
+                                
+                            </div>
+                        </div>
+                    </div>
+                
+                </div>
         </section>
 
     </div>
 
     <!-- Bottom Bar (Desktop) -->
-    <footer class="bottom-bar">
-        <a href="#about" class="bottom-link">About</a>
-        <a href="https://vimeo.com/1182444899" target="_blank" rel="noopener" class="bottom-link">Director Reel</a>
-        <a href="https://vimeo.com/1182300407" target="_blank" rel="noopener" class="bottom-link">Romance Reel</a>
-        <a href="https://www.imdb.com/name/nm0005102/" target="_blank" rel="noopener" class="bottom-link">IMDb</a>
-        <a href="#contact" class="bottom-link">Contact</a>
+    <footer class="bottom-bar bottom-bar-elevated">
+        <div class="footer-rep-cta">
+            <div class="rep-headline">Currently seeking representation</div>
+            <div class="rep-subline">29 features directed. Available for features, series, and limited series.</div>
+            <a href="#contact" class="rep-contact-btn">Get in Touch</a>
+        </div>
+        <div class="footer-links-row">
+            <a href="#about" class="bottom-link">About</a>
+            <a href="https://vimeo.com/1182444899" target="_blank" rel="noopener" class="bottom-link">Director Reel</a>
+            <a href="https://vimeo.com/1182300407" target="_blank" rel="noopener" class="bottom-link">Romance Reel</a>
+            <a href="https://www.imdb.com/name/nm0005102/" target="_blank" rel="noopener" class="bottom-link">IMDb</a>
+        </div>
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/lindsaynhartley/" target="_blank" rel="noopener" title="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.imdb.com/name/nm0005102/" target="_blank" rel="noopener" title="IMDb">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h3v16H2V4zm5 0h3l1.5 6L13 4h3v16h-3V10l-1.5 5h-1L9 10v10H7V4zm12 0h3v16h-3V4z"/></svg>
+            </a>
+            <a href="https://vimeo.com/1182444899" target="_blank" rel="noopener" title="Vimeo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7.42c-.09 2.1-1.57 4.97-4.42 8.63C14.63 19.68 12.14 21.5 10.07 21.5c-1.28 0-2.37-1.18-3.27-3.55L5.14 11.4c-.54-2.37-1.12-3.55-1.73-3.55-.13 0-.6.28-1.4.84L1 7.37c.88-.78 1.76-1.55 2.62-2.33C4.9 3.92 5.84 3.33 6.5 3.27c1.76-.17 2.84 1.03 3.24 3.6.43 2.78.73 4.5.9 5.18.5 2.27 1.05 3.4 1.65 3.4.47 0 1.17-.74 2.1-2.21.93-1.48 1.43-2.6 1.5-3.37.13-1.27-.37-1.9-1.5-1.9-.53 0-1.08.12-1.64.37 1.09-3.57 3.17-5.3 6.24-5.2 2.28.07 3.35 1.54 3.23 4.42z"/></svg>
+            </a>
+        </div>
+        <div class="footer-copy">&copy; 2026 Lindsay Hartley. All Rights Reserved.</div>
     </footer>
 
     <!-- Mobile Hamburger Menu -->
@@ -213,38 +556,44 @@
         </div>
         <button class="about-close" id="aboutClose">&times;</button>
         <div class="about-content">
-            <div class="about-photo">
-                <img src="assets/Headshots/091A3182chosen.jpg" alt="Lindsay Hartley">
-            </div>
             <div class="about-text">
+                <div class="about-photo">
+                    <img src="assets/Headshots/091A3182chosen.jpg" alt="Lindsay Hartley">
+                </div>
                 <h2>About</h2>
                 <div class="about-roles">
                     <a href="https://www.imdb.com/name/nm0005102/#director" target="_blank" rel="noopener" class="pill pill-active">Director</a>
+                    <button class="pill pill-active" id="producerBtn">Producer</button>
                     <button class="pill pill-active" id="writerBtn">Writer</button>
                     <button class="pill pill-active" id="actressBtn">Actress</button>
                 </div>
                 <p>Most directors come to the job from one discipline. Lindsay Hartley came from all of them.</p>
                 <p>With more than thirty features for Lifetime, Hulu, Amazon, and Tubi, she has worked across psychological thrillers, true crime, family drama, romance, and holiday films, always finding the emotional fault line in the material and building outward from there.</p>
-                <p>That instinct comes from spending more than two decades on the other side of the camera. Hartley logged over 2,000 episodes of network television as an actress, most notably a nine-year run as Theresa Lopez-Fitzgerald on NBC's Passions (1999&#8211;2008), which earned her a Soap Opera Digest Award nomination. Her credits also include Days of Our Lives, All My Children, General Hospital, and a turn as DC Comics character Mad Harriet on Smallville.</p>
-                <p>Her path to directing ran through writing. She has penned more than ten produced screenplays, beginning with Deadly Exchange in 2017, in which she also starred. By the time her tenth screenplay was greenlit, stepping behind the camera was a natural next move. She made her directorial debut with Forgotten Abduction for Lifetime in 2019 and has not stopped since.</p>
-                <p>In the years since, she has delivered feature after feature on budget and on schedule, building a track record that networks and producers rely on. Her credits include the true-crime feature The Romeo and Juliet Killers for Tubi, the Hulu holiday films Christmas on Repeat and A Christmas Frequency, and a deep run of character-driven thrillers including Dressed to Kill, Tempted, Secrets in the Sisterhood, The Lies We Bury, and Don't Breathe a Word. She is currently producing, directing, and reprising her on-camera role in Paranormal Nobodies, a supernatural coming-of-age series.</p>
+                <p>That instinct comes from spending more than two decades on the other side of the camera. Hartley logged over 2,000 episodes of network television as an actress, most notably a nine-year run as Theresa Lopez-Fitzgerald on NBC's Passions (1999&#8211;2008), which earned her a Soap Opera Digest Award nomination. She wrote and performed an original song, "Kiss Me," for the series. Her credits also include Days of Our Lives, All My Children, General Hospital, and a turn as DC Comics character Mad Harriet on Smallville. She knows what actors need because she has been one her entire life, and that depth of experience with performance, timing, and emotional truth is what she brings to every set as a director.</p>
+                <p>Her path to directing ran through writing. She has penned more than a dozen produced screenplays, beginning with Deadly Exchange in 2017, in which she also starred. Her scripts have been produced for Lifetime and Netflix. By the time her tenth screenplay was greenlit, stepping behind the camera was a natural next move. She made her directorial debut with Forgotten Abduction for Lifetime in 2019 and has not stopped since.</p>
+                <p>In the years since, she has built a track record that networks and producers rely on. Her credits include the true-crime feature The Romeo and Juliet Killers for Tubi, the Hulu holiday films Christmas on Repeat and A Christmas Frequency, and a deep run of character-driven thrillers including Dressed to Kill, Tempted, Secrets in the Sisterhood, The Lies We Bury, and Don't Breathe a Word. She is currently in Massachusetts producing, directing, and reprising her on-camera role in episodes two through six of Paranormal Nobodies, a supernatural coming-of-age series, across a 50-plus day shoot.</p>
+                <p>Hartley has been performing professionally since she was fourteen, when she played Dorothy in The Wizard of Oz at the McCallum Theatre in Palm Desert, California. By fifteen, she had won the Los Angeles Philharmonic's Award for Vocal/Opera. She went on to headline the Las Vegas Sands Hotel show Viva Las Vegas, held a development deal with Jackie Jackson, starred as Maria in West Side Story at the Paramount Theatre in Austin, Texas, and performed on Broadway in Grease!. Every stage of that journey built the instinct she works from now: how to find the emotional center of a story and hold an audience there.</p>
+                <p>She is based in Los Angeles and currently seeking representation.</p>
                 <div class="about-bts">
                     <h3>On Set</h3>
-                    <div class="bts-grid">
-                        <img src="assets/Behind the Scenes/FECCE64F-CCF6-491C-A0E9-5899131C163B.jpg" alt="Lindsay Hartley on set" class="bts-clickable">
-                        <img src="assets/Behind the Scenes/IMG_2673.jpeg" alt="Lindsay Hartley directing" class="bts-clickable">
-                        <img src="assets/Behind the Scenes/IMG_6315.JPG" alt="Lindsay Hartley behind the scenes" class="bts-clickable">
-                        <img src="assets/Behind the Scenes/95A44038-0440-413B-A64E-6B956A98C4D0.jpg" alt="Lindsay Hartley directing on set" class="bts-clickable">
-                        <img src="assets/Behind the Scenes/IMG_9396.jpeg" alt="Lindsay Hartley with actress" class="bts-clickable">
-                        <img src="assets/Behind the Scenes/ParanormalNobodies_BTS_0264.jpg" alt="Lindsay Hartley reading script" class="bts-clickable">
+                    <div class="filmstrip-track">
+                        <div class="filmstrip">
+                            <div class="film-frame"><img src="assets/Behind the Scenes/FECCE64F-CCF6-491C-A0E9-5899131C163B.jpg" alt="Lindsay Hartley on set"></div>
+                            <div class="film-frame"><img src="assets/Behind the Scenes/CIC-CMA-009.jpg" alt="Lindsay Hartley at the camera"></div>
+                            <div class="film-frame"><img src="assets/Behind the Scenes/IMG_6315.JPG" alt="Lindsay Hartley behind the camera"></div>
+                            <div class="film-frame"><img src="assets/Behind the Scenes/95A44038-0440-413B-A64E-6B956A98C4D0.jpg" alt="Lindsay Hartley directing actors"></div>
+                            <div class="film-frame"><img src="assets/Behind the Scenes/IMG_2673.jpeg" alt="Lindsay Hartley on location"></div>
+                            <div class="film-frame"><img src="assets/Behind the Scenes/FECCE64F-CCF6-491C-A0E9-5899131C163B.jpg" alt="Lindsay Hartley on set"></div>
+                            <div class="film-frame"><img src="assets/Behind the Scenes/CIC-CMA-009.jpg" alt="Lindsay Hartley at the camera"></div>
+                            <div class="film-frame"><img src="assets/Behind the Scenes/IMG_6315.JPG" alt="Lindsay Hartley behind the camera"></div>
+                            <div class="film-frame"><img src="assets/Behind the Scenes/95A44038-0440-413B-A64E-6B956A98C4D0.jpg" alt="Lindsay Hartley directing actors"></div>
+                            <div class="film-frame"><img src="assets/Behind the Scenes/IMG_2673.jpeg" alt="Lindsay Hartley on location"></div>
+                        </div>
                     </div>
                 </div>
                 <div class="about-links">
+                    <a href="#contact" class="pill">Get in Touch</a>
                     <a href="https://www.imdb.com/name/nm0005102/" target="_blank" rel="noopener" class="pill">IMDb</a>
-                    <a href="#contact" class="pill">Contact</a>
-                    <a href="https://vimeo.com/1182444899" target="_blank" rel="noopener" class="pill">Director Reel</a>
-                    <a href="https://vimeo.com/1182300407" target="_blank" rel="noopener" class="pill" id="romanceReelPill">Romance Reel</a>
-                    <a href="https://www.instagram.com/lindsaynhartley/" target="_blank" rel="noopener" class="pill">Instagram</a>
                 </div>
             </div>
         </div>
@@ -264,8 +613,10 @@
     <div class="mini-overlay" id="writerOverlay">
         <button class="mini-overlay-close" id="writerClose">&times;</button>
         <div class="mini-overlay-content">
-            <h2>10 Produced Screenplays</h2>
+            <h2>12 Produced Screenplays</h2>
             <div class="credits-list">
+                <div class="credit-item"><span class="credit-title">Christmas in Clearwater</span><span class="credit-year">2027</span></div>
+                <div class="credit-item"><span class="credit-title">The Sweetest Christmas Date</span><span class="credit-year">2027</span></div>
                 <div class="credit-item"><span class="credit-title">The Lies We Bury</span><span class="credit-year">2025</span></div>
                 <div class="credit-item"><span class="credit-title">Love, Bubbles & Crystal Cove</span><span class="credit-year">2021</span></div>
                 <div class="credit-item"><span class="credit-title">Love at the Ranch</span><span class="credit-year">2021</span></div>
@@ -296,6 +647,25 @@
             </div>
             <p class="credit-note">20+ Lifetime original movies as lead actress</p>
             <a href="https://www.imdb.com/name/nm0005102/#actress" target="_blank" rel="noopener" class="pill" style="margin-top:24px;">Full Credits on IMDb</a>
+        </div>
+    </div>
+
+    <!-- Producer Overlay -->
+    <div class="mini-overlay" id="producerOverlay">
+        <button class="mini-overlay-close" id="producerClose">&times;</button>
+        <div class="mini-overlay-content">
+            <h2>Producer Credits</h2>
+            <div class="credits-list">
+                <div class="credit-item"><span class="credit-title">Paranormal Nobodies</span><span class="credit-detail">Producer · 2023–Present</span></div>
+                <div class="credit-item"><span class="credit-title">Postcards from the Heart</span><span class="credit-detail">Producer · 2026</span></div>
+                <div class="credit-item"><span class="credit-title">Falling for a Killer</span><span class="credit-detail">Producer · 2023</span></div>
+                <div class="credit-item"><span class="credit-title">Murder at the Mansion</span><span class="credit-detail">Executive Producer · 2020</span></div>
+                <div class="credit-item"><span class="credit-title">Dying for a Baby</span><span class="credit-detail">Executive Producer · 2019</span></div>
+                <div class="credit-item"><span class="credit-title">Staged Killer</span><span class="credit-detail">Executive Producer · 2019</span></div>
+                <div class="credit-item"><span class="credit-title">Dying for the Crown</span><span class="credit-detail">Executive Producer · 2018</span></div>
+                <div class="credit-item"><span class="credit-title">Deadly Exchange</span><span class="credit-detail">Executive Producer · 2017</span></div>
+            </div>
+            <a href="https://www.imdb.com/name/nm0005102/" target="_blank" rel="noopener" class="pill" style="margin-top:24px;">Full Credits on IMDb</a>
         </div>
     </div>
 
@@ -333,6 +703,6 @@
         <video src="assets/clips/romance-reel-clip.mp4" muted loop playsinline></video>
     </div>
 
-    <script src="script.js?v=92"></script>
+    <script src="script.js?v=213"></script>
 </body>
 </html>
