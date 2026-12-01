@@ -1572,13 +1572,15 @@ img { max-width: 100%; display: block; }
 
     /* Filters */
     .filters {
-        margin-bottom: 24px;
-        gap: 6px;
+        margin-bottom: 16px;
+        gap: 5px;
         justify-content: center;
         flex-wrap: wrap;
-        flex-wrap: nowrap;
-        padding-bottom: 8px;
-        -webkit-overflow-scrolling: touch;
+    }
+    .filters .pill {
+        font-size: 8px;
+        padding: 5px 12px;
+        letter-spacing: 1px;
     }
     .pill {
         font-size: 10px;
