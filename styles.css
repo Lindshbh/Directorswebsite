@@ -853,7 +853,7 @@ img { max-width: 100%; display: block; }
     color: #f0ece7;
 }
 .about-text {
-    overflow: hidden;
+    /* no overflow hidden - let text wrap under float */
 }
 .about-text p {
     font-family: var(--font-body);
