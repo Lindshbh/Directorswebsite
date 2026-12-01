@@ -762,7 +762,7 @@ img { max-width: 100%; display: block; }
 .about-overlay {
     position: fixed;
     inset: 0;
-    z-index: 200;
+    z-index: 500;
     background: var(--bg);
     display: flex;
     align-items: flex-start;
@@ -785,7 +785,7 @@ img { max-width: 100%; display: block; }
     top: 0;
     left: 0;
     right: 0;
-    z-index: 210;
+    z-index: 510;
     text-align: center;
     padding: 20px 24px 16px;
     background: linear-gradient(180deg, var(--bg), rgba(5,5,5,0.9), transparent);
@@ -820,7 +820,7 @@ img { max-width: 100%; display: block; }
     right: 32px;
     font-size: 32px;
     color: var(--text-dim);
-    z-index: 211;
+    z-index: 511;
     transition: color 0.3s;
 }
 .about-close:hover { color: var(--text); }
