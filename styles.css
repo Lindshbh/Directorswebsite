@@ -783,6 +783,7 @@ img { max-width: 100%; display: block; }
     clip-path: inset(0 0 100% 0);
     transition: opacity 0.8s var(--ease-nv), clip-path 0.8s var(--ease-nv), visibility 0.8s;
     overflow-y: auto;
+    overflow-x: hidden;
     padding: 40px 0;
 }
 .about-overlay.open {
@@ -840,8 +841,10 @@ img { max-width: 100%; display: block; }
     grid-template-columns: 1fr 1.2fr;
     gap: clamp(40px, 6vw, 100px);
     max-width: 1000px;
+    width: 100%;
     padding: 44px clamp(24px, 4vw, 60px) 60px;
     align-items: start;
+    overflow: hidden;
 }
 .about-photo {
     aspect-ratio: 3/4;
@@ -860,6 +863,10 @@ img { max-width: 100%; display: block; }
     font-weight: 300;
     margin-bottom: 24px;
     color: #f0ece7;
+}
+.about-text {
+    overflow: hidden;
+    min-width: 0;
 }
 .about-text p {
     font-family: var(--font-body);
