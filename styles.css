@@ -2130,26 +2130,44 @@ img { max-width: 100%; display: block; }
 
 /* ---- Responsive for new elements ---- */
 @media (max-width: 900px) {
+    .bio-block {
+        padding: 24px 20px 12px;
+    }
     .bio-block-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
+        grid-template-columns: 80px 1fr;
+        gap: 16px;
     }
     .bio-headshot {
-        margin: 0 auto;
-        width: 160px;
-        height: 220px;
+        width: 80px;
+        height: 110px;
+        border-top: 8px solid #111;
+        border-bottom: 8px solid #111;
+        border-left: 3px solid #111;
+        border-right: 3px solid #111;
     }
+    .bio-headshot::before, .bio-headshot::after { height: 4px; }
+    .bio-headshot::before { top: -6px; }
+    .bio-headshot::after { bottom: -6px; }
+    .bio-text p { font-size: 13px; line-height: 1.6; }
     .bio-stats {
-        justify-content: center;
+        justify-content: flex-start;
+        gap: 20px;
     }
-    .bio-stat {
-        text-align: center;
-    }
+    .bio-stat-num { font-size: 18px; }
+    .bio-stat-label { font-size: 7px; }
     .featured-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 0 20px 8px;
     }
+    .featured-card img { aspect-ratio: 3/2; }
+    .featured-overlay { padding: 12px 10px 8px; }
+    .featured-title { font-size: 10px !important; }
+    .featured-label { font-size: 7px !important; }
+    .featured-year, .featured-cat { font-size: 7px !important; }
+    .section-divider { margin: 12px 20px; }
     .hero-name-large {
-        font-size: clamp(32px, 8vw, 50px);
+        font-size: clamp(28px, 8vw, 44px);
     }
 }
 
