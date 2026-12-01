@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     animateCursor();
 
     // Expand cursor on interactive elements
-    document.querySelectorAll('a, button, .film-card, .pill').forEach(el => {
+    document.querySelectorAll('a, button, .film-card, .featured-card, .pill').forEach(el => {
         el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
         el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
     });
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // CATEGORY FILTERS
     // ==========================================
     const filterBtns = document.querySelectorAll('.filters .pill');
-    const filmLinks = document.querySelectorAll('.film-card');
+    const filmLinks = document.querySelectorAll('.film-card, .featured-card');
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -94,6 +94,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     link.classList.toggle('filtered-in', cat === filter);
                 }
             });
+            // Show/hide featured row and divider based on filter
+            const featuredRow = document.querySelector('.featured-row');
+            const sectionDivider = document.querySelector('.section-divider');
+            if (featuredRow) {
+                if (filter === 'all') {
+                    featuredRow.style.display = '';
+                    if (sectionDivider) sectionDivider.style.display = '';
+                } else {
+                    // Show featured row only if it has cards matching the filter
+                    const featuredCards = featuredRow.querySelectorAll('.featured-card');
+                    let anyMatch = false;
+                    featuredCards.forEach(fc => {
+                        const fcat = fc.getAttribute('data-cat');
+                        fc.style.display = fcat === filter ? '' : 'none';
+                        if (fcat === filter) anyMatch = true;
+                    });
+                    featuredRow.style.display = anyMatch ? '' : 'none';
+                    if (sectionDivider) sectionDivider.style.display = anyMatch ? '' : 'none';
+                }
+            }
         });
     });
 
@@ -583,7 +603,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     // KEYBOARD NAVIGATION
     // ==========================================
-    const allFilmLinks = Array.from(document.querySelectorAll('.film-card'));
+    const allFilmLinks = Array.from(document.querySelectorAll('.film-card, .featured-card'));
     let currentFilmIndex = -1;
 
     document.addEventListener('keydown', (e) => {

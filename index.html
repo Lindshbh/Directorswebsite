@@ -60,7 +60,7 @@
       html, body { background: #050505; margin: 0; }
     </style>
     <meta name="theme-color" content="#050505">
-    <link rel="stylesheet" href="styles.css?v=114">
+    <link rel="stylesheet" href="styles.css?v=200">
 </head>
 <body>
 
@@ -69,8 +69,8 @@
     <!-- Custom Cursor -->
     <div class="cursor" id="cursor"></div>
 
-    <!-- Top Bar -->
-    <header class="top-bar">
+    <!-- Top Bar (hidden, name now in hero) -->
+    <header class="top-bar top-bar-hidden">
         <span class="top-name">Lindsay Hartley</span>
         <span class="tagline">30 Features Directed · 2020—Present</span>
     </header>
@@ -78,23 +78,22 @@
     <!-- Page Content (scrollable) -->
     <div class="page-content">
 
-        <!-- Hero Section: Quote + Reel -->
-        <section class="hero">
-            <div class="director-statement">
-                <span id="typewriterText"></span><span class="typewriter-cursor">|</span>
+        <!-- Hero Section: Full-Bleed Reel -->
+        <section class="hero hero-fullbleed">
+            <video id="bgReelVideo" class="hero-video" autoplay muted loop playsinline>
+                <source src="assets/bg-reel.mp4" type="video/mp4">
+            </video>
+            <div class="hero-gradient"></div>
+            <div class="hero-content">
+                <div class="hero-name-large">Lindsay Hartley</div>
+                <div class="hero-tagline-large">30 Features Directed &middot; 2020&mdash;Present</div>
+                <div class="hero-quote"><span id="typewriterText"></span><span class="typewriter-cursor">|</span></div>
+                <button class="sound-toggle" id="soundToggle" title="Toggle sound">
+                    <span class="sound-off">&#9834; Sound</span>
+                </button>
             </div>
-            <div class="reel-container">
-                <video id="bgReelVideo" autoplay muted loop playsinline>
-                    <source src="assets/bg-reel.mp4" type="video/mp4">
-                </video>
-            </div>
-            <button class="sound-toggle" id="soundToggle" title="Toggle sound">
-                <span class="sound-off">&#9834; Sound</span>
-            </button>
+            <div class="hero-scroll-arrow">&#8595;</div>
         </section>
-
-        <!-- Scroll Indicator -->
-        <div class="scroll-arrow">&#8595;</div>
 
         <!-- Network Credits -->
         <div class="networks">
@@ -109,6 +108,24 @@
             <span>QVC+</span>
         </div>
 
+        <!-- Bio Block -->
+        <section class="bio-block">
+            <div class="bio-block-inner">
+                <div class="bio-headshot">
+                    <img src="assets/Headshots/091A3182chosen.jpg" alt="Lindsay Hartley">
+                </div>
+                <div class="bio-text">
+                    <div class="bio-label">About the Director</div>
+                    <p>Most directors come to the job from one discipline. <strong>Lindsay Hartley came from all of them.</strong> A performer since fourteen, a lead on network television for over two decades, and a produced screenwriter, she has directed more than thirty features for Lifetime, Hulu, Amazon, and Tubi, delivering every one on budget and on schedule.</p>
+                    <div class="bio-stats">
+                        <div class="bio-stat"><div class="bio-stat-num">30+</div><div class="bio-stat-label">Features Directed</div></div>
+                        <div class="bio-stat"><div class="bio-stat-num">10</div><div class="bio-stat-label">Produced Screenplays</div></div>
+                        <div class="bio-stat"><div class="bio-stat-num">2,000+</div><div class="bio-stat-label">Episodes of Television</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Films Section -->
         <section class="films-section">
             <!-- Category Filters -->
@@ -119,6 +136,39 @@
                 <button class="pill" data-filter="holiday">Holiday</button>
                 <button class="pill" data-filter="drama">Drama</button>
                 <button class="pill" data-filter="series">Series</button>
+            </div>
+
+            <!-- Featured Projects -->
+            <div class="featured-row">
+                <div class="featured-card" data-cat="holiday" data-folder="Christmas in Clearwater">
+                    <img src="assets/Christmas in Clearwater/cic_still_13.jpg" alt="Christmas in Clearwater">
+                    <div class="featured-overlay">
+                        <div class="featured-label">Latest</div>
+                        <div class="featured-title">Christmas in Clearwater</div>
+                        <div class="featured-meta">
+                            <span class="featured-year">2026</span>
+                            <span class="featured-cat cat-holiday">Holiday</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="featured-card" data-cat="series" data-folder="Paranormal Nobodies">
+                    <img src="assets/Paranormal Nobodies/pn_add_06.png" alt="Paranormal Nobodies">
+                    <div class="featured-overlay">
+                        <div class="featured-label">Latest</div>
+                        <div class="featured-title">Paranormal Nobodies</div>
+                        <div class="featured-meta">
+                            <span class="featured-year">2023&ndash;Present</span>
+                            <span class="featured-cat cat-series">Series</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Divider -->
+            <div class="section-divider">
+                <div class="divider-line"></div>
+                <span class="divider-label">All Films</span>
+                <div class="divider-line"></div>
             </div>
 
             <!-- Film List -->
@@ -461,12 +511,26 @@
     </div>
 
     <!-- Bottom Bar (Desktop) -->
-    <footer class="bottom-bar">
-        <a href="#about" class="bottom-link">About</a>
-        <a href="https://vimeo.com/1182444899" target="_blank" rel="noopener" class="bottom-link">Director Reel</a>
-        <a href="https://vimeo.com/1182300407" target="_blank" rel="noopener" class="bottom-link">Romance Reel</a>
-        <a href="https://www.imdb.com/name/nm0005102/" target="_blank" rel="noopener" class="bottom-link">IMDb</a>
-        <a href="#contact" class="bottom-link">Contact</a>
+    <footer class="bottom-bar bottom-bar-elevated">
+        <div class="footer-links-row">
+            <a href="#about" class="bottom-link">About</a>
+            <a href="https://vimeo.com/1182444899" target="_blank" rel="noopener" class="bottom-link">Director Reel</a>
+            <a href="https://vimeo.com/1182300407" target="_blank" rel="noopener" class="bottom-link">Romance Reel</a>
+            <a href="https://www.imdb.com/name/nm0005102/" target="_blank" rel="noopener" class="bottom-link">IMDb</a>
+            <a href="#contact" class="bottom-link">Contact</a>
+        </div>
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/lindsaynhartley/" target="_blank" rel="noopener" title="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.imdb.com/name/nm0005102/" target="_blank" rel="noopener" title="IMDb">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h3v16H2V4zm5 0h3l1.5 6L13 4h3v16h-3V10l-1.5 5h-1L9 10v10H7V4zm12 0h3v16h-3V4z"/></svg>
+            </a>
+            <a href="https://vimeo.com/1182444899" target="_blank" rel="noopener" title="Vimeo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7.42c-.09 2.1-1.57 4.97-4.42 8.63C14.63 19.68 12.14 21.5 10.07 21.5c-1.28 0-2.37-1.18-3.27-3.55L5.14 11.4c-.54-2.37-1.12-3.55-1.73-3.55-.13 0-.6.28-1.4.84L1 7.37c.88-.78 1.76-1.55 2.62-2.33C4.9 3.92 5.84 3.33 6.5 3.27c1.76-.17 2.84 1.03 3.24 3.6.43 2.78.73 4.5.9 5.18.5 2.27 1.05 3.4 1.65 3.4.47 0 1.17-.74 2.1-2.21.93-1.48 1.43-2.6 1.5-3.37.13-1.27-.37-1.9-1.5-1.9-.53 0-1.08.12-1.64.37 1.09-3.57 3.17-5.3 6.24-5.2 2.28.07 3.35 1.54 3.23 4.42z"/></svg>
+            </a>
+        </div>
+        <div class="footer-copy">&copy; 2026 Lindsay Hartley. All Rights Reserved.</div>
     </footer>
 
     <!-- Mobile Hamburger Menu -->
@@ -610,6 +674,6 @@
         <video src="assets/clips/romance-reel-clip.mp4" muted loop playsinline></video>
     </div>
 
-    <script src="script.js?v=91"></script>
+    <script src="script.js?v=200"></script>
 </body>
 </html>
