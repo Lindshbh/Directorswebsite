@@ -280,6 +280,7 @@ img { max-width: 100%; display: block; }
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
+    padding-top: 40px !important;
     aspect-ratio: 16/9;
     border-radius: 4px;
     overflow: hidden;
@@ -1816,6 +1817,7 @@ img { max-width: 100%; display: block; }
     padding: 0 !important;
     max-width: 900px;
     margin: 0 auto;
+    padding-top: 40px !important;
     text-align: center;
 }
 .hero-fullbleed .hero-video {
