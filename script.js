@@ -160,6 +160,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 const entry = galleryData[folder];
                 const images = entry.images || [];
                 const trailer = entry.trailer || null;
+                const logline = entry.logline || null;
+                const role = entry.role || 'Director';
+                const network = entry.network || cat.charAt(0).toUpperCase() + cat.slice(1);
+                const year = entry.year || card.querySelector('.card-year')?.textContent || '';
+
+                // Hero still (first image, displayed large)
+                if (images.length > 0) {
+                    const heroWrap = document.createElement('div');
+                    heroWrap.className = 'project-hero-still';
+                    heroWrap.innerHTML = '<img src="' + images[0] + '" alt="' + title + '">';
+                    projectGallery.appendChild(heroWrap);
+                }
+
+                // Project info block
+                const infoBlock = document.createElement('div');
+                infoBlock.className = 'project-info';
+                let infoHTML = '<div class="project-info-meta">';
+                infoHTML += '<span class="project-info-year">' + year + '</span>';
+                infoHTML += '<span class="project-info-sep">&middot;</span>';
+                infoHTML += '<span class="project-info-network">' + network + '</span>';
+                infoHTML += '<span class="project-info-sep">&middot;</span>';
+                infoHTML += '<span class="project-info-role">' + role + '</span>';
+                infoHTML += '</div>';
+                if (logline) {
+                    infoHTML += '<p class="project-info-logline">' + logline + '</p>';
+                }
+                infoBlock.innerHTML = infoHTML;
+                projectGallery.appendChild(infoBlock);
 
                 // Add trailer if exists
                 if (trailer) {

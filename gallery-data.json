@@ -331,7 +331,11 @@
         "type": "wide",
         "src": "assets/The Lies We Bury/image5.png"
       }
-    ]
+    ],
+    "logline": "A young attorney reopens a decades-old case and uncovers a web of murder and corruption that powerful people will do anything to keep buried.",
+    "role": "Director",
+    "network": "Lifetime",
+    "year": "2025"
   },
   "In Love With My Partners Wife": {
     "clip": "assets/clips/final-in-love-partners.mp4",
@@ -508,7 +512,11 @@
         "type": "wide",
         "src": "assets/Her Fiances Double Life/poster.jpeg"
       }
-    ]
+    ],
+    "logline": "A prosecutor returns home for her sister's wedding and uncovers signs that the groom is hiding a deadly secret.",
+    "role": "Director",
+    "network": "Lifetime",
+    "year": "2023"
   },
   "Paranormal Nobodies": {
     "clip": "assets/clips/final-paranormal.mp4",
@@ -620,7 +628,11 @@
           "assets/Paranormal Nobodies/pn_add_15.png"
         ]
       }
-    ]
+    ],
+    "logline": "A skeptical teen teams up with her ghost-obsessed classmate to prove that spirits are real and clear her wrongly accused father's name.",
+    "role": "Director / Producer / Actress",
+    "network": "Series",
+    "year": "2023-Present"
   },
   "A Christmas Frequency": {
     "clip": "assets/clips/final-christmas-frequency.mp4",
@@ -2099,7 +2111,11 @@
         "type": "wide",
         "src": "assets/Tempted/still_25.jpg"
       }
-    ]
+    ],
+    "logline": "An artist's marriage unravels when a seductive stranger turns a one-time arrangement into an obsession with dangerous consequences.",
+    "role": "Director",
+    "network": "Tubi",
+    "year": "2025"
   },
   "Postcards from the Heart": {
     "images": [
@@ -2587,7 +2603,11 @@
           "assets/The Sweetest Christmas Date/tgccd_add_04.jpg"
         ]
       }
-    ]
+    ],
+    "logline": "A woman who has given up on holiday romance finds herself swept into an unexpected connection that might just restore her faith in love.",
+    "role": "Director / Writer",
+    "network": "Lifetime",
+    "year": "2027"
   },
   "An Unexpected Christmas Plan": {
     "images": [
@@ -2653,7 +2673,11 @@
         "type": "wide",
         "src": "assets/An Unexpected Christmas Plan/still_16.jpeg"
       }
-    ]
+    ],
+    "logline": "When carefully laid holiday plans fall apart, a woman discovers that the best moments are the ones you never see coming.",
+    "role": "Director",
+    "network": "Amazon",
+    "year": "2026"
   },
   "A Taste of Christmas": {
     "images": [
@@ -2751,7 +2775,11 @@
           "assets/A Taste of Christmas/toc_add_04.jpg"
         ]
       }
-    ]
+    ],
+    "logline": "When a passionate chef is forced to work with a rival during the holiday season, what starts as competition turns into something neither of them expected.",
+    "role": "Director",
+    "network": "In Post",
+    "year": "2027"
   },
   "Christmas in Clearwater": {
     "images": [
@@ -2831,6 +2859,10 @@
           10
         ]
       }
-    ]
+    ],
+    "logline": "A holiday film set against the warmth of a small coastal town, where unexpected connections and second chances come wrapped in the spirit of Christmas.",
+    "role": "Director / Writer",
+    "network": "In Post",
+    "year": "2027"
   }
 }
