@@ -333,11 +333,12 @@ img { max-width: 100%; display: block; }
 }
 .networks span {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 400;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: var(--text-dim);
+    color: var(--text);
+    opacity: 0.6;
 }
 .net-dot {
     width: 3px;
@@ -599,6 +600,31 @@ img { max-width: 100%; display: block; }
 }
 .film-card:hover img {
     filter: brightness(1) saturate(1);
+}
+
+
+/* Upcoming/New badge on cards */
+.card-badge {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 2px;
+    color: #fff;
+}
+.badge-upcoming {
+    background: var(--accent);
+    color: var(--bg);
+}
+.card-post {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.7;
 }
 
 .card-play-icon {
@@ -2451,6 +2477,19 @@ body::before {
 /* Bio section accent line - removed */
 .bio-block::before {
     display: none;
+}
+
+
+/* Positioning tagline */
+.hero-lane {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.8;
+    margin-top: 4px;
 }
 
 /* Smaller, more subtle filter pills */
