@@ -2288,3 +2288,15 @@ img { max-width: 100%; display: block; }
         padding: 0 20px;
     }
 }
+
+
+/* Scroll reveal animations */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}

@@ -773,3 +773,74 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('click', tryPlay, { once: true });
     }
 });
+
+
+// Scroll reveal - fade in sections as they enter viewport
+document.addEventListener('DOMContentLoaded', () => {
+    const revealEls = document.querySelectorAll('.bio-block, .filters, .featured-row, .section-divider, .card-grid, .rep-cta, .view-all-wrap');
+    revealEls.forEach(el => el.classList.add('scroll-reveal'));
+
+    // Also reveal individual cards with stagger
+    document.querySelectorAll('.film-card').forEach((card, i) => {
+        card.classList.add('scroll-reveal');
+        card.style.transitionDelay = (i % 4) * 0.1 + 's';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+});
+
+// Stats count-up animation
+document.addEventListener('DOMContentLoaded', () => {
+    const stats = document.querySelectorAll('.bio-stat-num');
+    if (!stats.length) return;
+
+    const countUp = (el) => {
+        const text = el.textContent.trim();
+        const hasPlus = text.includes('+');
+        const hasComma = text.includes(',');
+        const num = parseInt(text.replace(/[^0-9]/g, ''));
+        if (isNaN(num)) return;
+
+        const duration = 600;
+        const start = performance.now();
+
+        const animate = (now) => {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * num);
+
+            let display = current.toString();
+            if (hasComma && current >= 1000) {
+                display = current.toLocaleString();
+            }
+            if (hasPlus) display += '+';
+
+            el.textContent = display;
+
+            if (progress < 1) requestAnimationFrame(animate);
+        };
+
+        requestAnimationFrame(animate);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                countUp(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    stats.forEach(el => observer.observe(el));
+});
