@@ -1854,14 +1854,17 @@ img { max-width: 100%; display: block; }
 .hero-fullbleed {
     position: relative;
     width: 100%;
+    height: calc(100vh - 160px);
+    max-height: 600px;
+    overflow: hidden;
     padding: 0 !important;
-    text-align: center;
 }
 .hero-fullbleed .hero-video {
-    display: block;
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center center;
     max-width: none !important;
     border-radius: 0 !important;
     filter: none !important;
@@ -2263,14 +2266,12 @@ img { max-width: 100%; display: block; }
 /* Mobile hero fixes */
 @media (max-width: 900px) {
     .hero-fullbleed {
-        height: auto;
+        height: calc(100vh - 200px);
+        max-height: 400px;
     }
     .hero-fullbleed .hero-video {
-        position: relative;
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        background: #050505;
+        object-fit: cover;
+        object-position: center center;
     }
     .hero-fullbleed .hero-content {
         padding-bottom: 24px;
