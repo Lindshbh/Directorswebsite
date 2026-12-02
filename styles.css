@@ -1883,6 +1883,8 @@ img { max-width: 100%; display: block; }
     display: block;
     width: 100%;
     max-width: none !important;
+    max-height: 55vh;
+    object-fit: contain;
     border-radius: 0 !important;
     filter: none !important;
     opacity: 0;
@@ -2446,15 +2448,9 @@ body::before {
     background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.4) 100%);
 }
 
-/* Bio section accent line */
+/* Bio section accent line - removed */
 .bio-block::before {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 1px;
-    background: var(--accent);
-    opacity: 0.4;
-    margin-bottom: 32px;
+    display: none;
 }
 
 /* Smaller, more subtle filter pills */
