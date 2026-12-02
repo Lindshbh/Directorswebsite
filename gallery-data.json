@@ -2237,7 +2237,7 @@
     "role": "Director / Producer",
     "network": "Crackle",
     "year": "2026",
-    "logline": "A photojournalist travels to a small town for a dream story and, with the help of a local guide, faces unexpected challenges."
+    "logline": "A photojournalist travels to a small town for a dream story and, with the help of a local guide, faces unexpected challenges that change her perspective on what matters most."
   },
   "Killer Ambition": {
     "images": [
@@ -2695,7 +2695,8 @@
     ],
     "role": "Director / Writer",
     "network": "Lifetime",
-    "year": "2027"
+    "year": "2027",
+    "logline": "When an overworked chiropractor receives an anonymous Christmas chocolate, she teams up with a charming but guarded chocolatier to uncover the sender, discovering that the sweetest surprises \u2014 and maybe even love \u2014 can't be scheduled or ignored."
   },
   "An Unexpected Christmas Plan": {
     "images": [
@@ -2866,7 +2867,8 @@
     ],
     "role": "Director",
     "network": "In Post",
-    "year": "2027"
+    "year": "2027",
+    "logline": "When her cousin must cancel the Christmas Eve opening of her new Italian restaurant, Natalie steps in to make it happen with just three days to go, clashing and then falling for the skeptical head chef."
   },
   "Christmas in Clearwater": {
     "images": [
@@ -2949,6 +2951,7 @@
     ],
     "role": "Director / Writer",
     "network": "In Post",
-    "year": "2027"
+    "year": "2027",
+    "logline": "A career-focused woman returns to her hometown for the holidays to close a deal at Clearwater Marine Aquarium, only to reconnect with her high school sweetheart and team up to save the aquarium from a corporate takeover."
   }
 }
