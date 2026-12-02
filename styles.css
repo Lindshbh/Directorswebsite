@@ -388,7 +388,7 @@ img { max-width: 100%; display: block; }
    ======================================== */
 .films-section {
     padding: 40px clamp(40px, 8vw, 120px);
-    max-width: 1400px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
@@ -1816,7 +1816,7 @@ img { max-width: 100%; display: block; }
     height: 70dvh;
     overflow: hidden;
     padding: 0 !important;
-    max-width: 1400px;
+    max-width: 1100px;
     margin: 0 auto;
     text-align: center;
 }
@@ -1922,7 +1922,7 @@ img { max-width: 100%; display: block; }
 /* ---- Bio Block ---- */
 .bio-block {
     padding: 40px clamp(40px, 8vw, 120px) 20px;
-    max-width: 1400px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 .bio-block-inner {
@@ -2003,7 +2003,7 @@ img { max-width: 100%; display: block; }
     grid-template-columns: 1fr 1fr;
     gap: 20px;
     padding: 0 clamp(40px, 8vw, 120px) 20px;
-    max-width: 1400px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 .featured-card {
@@ -2074,7 +2074,7 @@ img { max-width: 100%; display: block; }
     align-items: center;
     gap: 16px;
     padding: 20px clamp(24px, 5vw, 80px) 10px;
-    max-width: 1400px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 .divider-line {
