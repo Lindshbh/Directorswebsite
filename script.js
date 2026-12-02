@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (trailer.includes('youtube.com') || trailer.includes('vimeo.com') || trailer.includes('dailymotion.com')) {
                         var src = trailer;
                         if (src.includes('youtube.com') && !src.includes('autoplay=1')) {
-                            src += (src.includes('?') ? '&' : '?') + 'autoplay=1&mute=1';
+                            src += (src.includes('?') ? '&' : '?') + 'autoplay=1&mute=1&cc_load_policy=3&iv_load_policy=3';
                         }
                         if (src.includes('vimeo.com') && !src.includes('autoplay=1')) {
                             src += (src.includes('?') ? '&' : '?') + 'autoplay=1&muted=1';
