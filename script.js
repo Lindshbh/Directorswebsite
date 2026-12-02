@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (trailer.includes('youtube.com') || trailer.includes('vimeo.com') || trailer.includes('dailymotion.com')) {
                         var src = trailer;
                         if (src.includes('youtube.com') && !src.includes('autoplay=1')) {
-                            src += (src.includes('?') ? '&' : '?') + 'autoplay=1&mute=1&cc_load_policy=3&iv_load_policy=3';
+                            src += (src.includes('?') ? '&' : '?') + 'autoplay=1&mute=1&cc_load_policy=0&iv_load_policy=3&hl=en&cc_lang_pref=none';
                         }
                         if (src.includes('vimeo.com') && !src.includes('autoplay=1')) {
                             src += (src.includes('?') ? '&' : '?') + 'autoplay=1&muted=1';
@@ -738,7 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const videoId = entry.trailer.split('/embed/')[1]?.split('?')[0];
                     if (!videoId) return;
                     hoverIframe = document.createElement('iframe');
-                    hoverIframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&mute=1&controls=0&showinfo=0&rel=0&modestbranding=1&cc_load_policy=3&iv_load_policy=3&loop=1&playlist=' + videoId;
+                    hoverIframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&mute=1&controls=0&showinfo=0&rel=0&modestbranding=1&cc_load_policy=0&iv_load_policy=3&hl=en&cc_lang_pref=none&loop=1&playlist=' + videoId;
                     hoverIframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:none;z-index:1;pointer-events:none;';
                     hoverIframe.allow = 'autoplay';
                     hoverIframe.setAttribute('frameborder', '0');
