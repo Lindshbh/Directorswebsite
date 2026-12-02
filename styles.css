@@ -624,7 +624,7 @@ img { max-width: 100%; display: block; }
 .featured-card:hover .card-play-icon {
     opacity: 1;
 }
-.card-grid.collapsed .film-card-wrap:nth-child(n+9) {
+.card-grid.collapsed .film-card:nth-child(n+10) {
     display: none;
 }
 .view-all-wrap {
