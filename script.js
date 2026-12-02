@@ -901,8 +901,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const bioReadMore = document.getElementById('bioReadMore');
     const bioHeadshot = document.getElementById('bioHeadshotLink');
     
+    const headshot = document.querySelector('.bio-headshot img');
     const openAbout = (e) => {
         e.preventDefault();
+        if (headshot) headshot.style.filter = 'grayscale(0%) contrast(1)';
         if (aboutOverlay) {
             aboutOverlay.classList.add('open');
             document.body.style.overflow = 'hidden';
