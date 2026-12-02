@@ -579,11 +579,26 @@ img { max-width: 100%; display: block; }
     aspect-ratio: 5/3;
     object-fit: cover;
     display: block;
-    filter: brightness(0.75);
+    filter: brightness(0.75) saturate(0.7);
     transition: filter 0.6s ease, opacity 0.15s ease;
 }
+.film-card::before, .film-card::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 8%;
+    background: #050505;
+    z-index: 1;
+    pointer-events: none;
+    transition: height 0.5s ease;
+}
+.film-card::before { top: 0; }
+.film-card::after { bottom: 0; }
+.film-card:hover::before, .film-card:hover::after {
+    height: 0%;
+}
 .film-card:hover img {
-    filter: brightness(1);
+    filter: brightness(1) saturate(1);
 }
 
 .card-play-icon {
@@ -2065,11 +2080,28 @@ img { max-width: 100%; display: block; }
     aspect-ratio: 2.2/1;
     object-fit: cover;
     display: block;
+    filter: saturate(0.7);
+    transition: filter 0.5s ease, transform 1s var(--ease-nv);
     filter: brightness(0.6);
     transition: all 0.5s;
 }
+.featured-card::before, .featured-card::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 6%;
+    background: #050505;
+    z-index: 1;
+    pointer-events: none;
+    transition: height 0.5s ease;
+}
+.featured-card::before { top: 0; }
+.featured-card::after { bottom: 0; }
+.featured-card:hover::before, .featured-card:hover::after {
+    height: 0%;
+}
 .featured-card:hover img {
-    filter: brightness(0.8);
+    filter: brightness(0.8) saturate(1);
     transform: scale(1.03);
 }
 .featured-overlay {
