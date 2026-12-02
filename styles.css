@@ -2298,12 +2298,16 @@ img { max-width: 100%; display: block; }
 /* Mobile hero fixes */
 @media (max-width: 900px) {
     .hero-fullbleed {
-        height: calc(100vh - 200px);
-        max-height: 400px;
+        height: auto;
+        max-height: none;
+        overflow: visible;
     }
     .hero-fullbleed .hero-video {
-        object-fit: cover;
-        object-position: center center;
+        position: relative;
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
     }
     .hero-fullbleed .hero-content {
         padding-bottom: 24px;
@@ -2331,4 +2335,37 @@ img { max-width: 100%; display: block; }
 .scroll-reveal.revealed {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Director / Producer / Writer line */
+.hero-roles {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* Bio read-more link */
+.bio-read-more {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+.bio-read-more:hover {
+    opacity: 1;
+}
+
+/* Clickable headshot */
+.bio-headshot-link {
+    cursor: pointer;
 }

@@ -844,3 +844,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     stats.forEach(el => observer.observe(el));
 });
+
+
+// Bio Read More and Headshot click -> open About overlay
+document.addEventListener('DOMContentLoaded', () => {
+    const aboutOverlay = document.getElementById('aboutOverlay');
+    const bioReadMore = document.getElementById('bioReadMore');
+    const bioHeadshot = document.getElementById('bioHeadshotLink');
+    
+    const openAbout = (e) => {
+        e.preventDefault();
+        if (aboutOverlay) {
+            aboutOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    };
+    
+    if (bioReadMore) bioReadMore.addEventListener('click', openAbout);
+    if (bioHeadshot) bioHeadshot.addEventListener('click', openAbout);
+});
