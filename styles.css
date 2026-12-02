@@ -632,7 +632,7 @@ img { max-width: 100%; display: block; }
     aspect-ratio: auto;
     height: 100%;
 }
-.card-grid.collapsed .film-card:nth-child(n+10) {
+.card-grid.collapsed .film-card:nth-child(n+8) {
     display: none;
 }
 .view-all-wrap {
