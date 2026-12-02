@@ -1812,8 +1812,8 @@ img { max-width: 100%; display: block; }
 .hero-fullbleed {
     position: relative;
     width: 100%;
-    height: 55vh;
-    height: 55dvh;
+    height: 70vh;
+    height: 70dvh;
     overflow: hidden;
     padding: 0 !important;
     max-width: 1400px;
@@ -1824,8 +1824,7 @@ img { max-width: 100%; display: block; }
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    object-fit: contain;
-    background: var(--bg);
+    object-fit: cover;
     max-width: none !important;
     border-radius: 0 !important;
     filter: none !important;
