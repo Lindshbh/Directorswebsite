@@ -1811,10 +1811,12 @@ img { max-width: 100%; display: block; }
 .hero-fullbleed {
     position: relative;
     width: 100%;
-    height: 75vh;
-    height: 75dvh;
+    height: 55vh;
+    height: 55dvh;
     overflow: hidden;
     padding: 0 !important;
+    max-width: 1400px;
+    margin: 0 auto;
     text-align: center;
 }
 .hero-fullbleed .hero-video {
