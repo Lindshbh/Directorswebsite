@@ -725,28 +725,55 @@ document.addEventListener('DOMContentLoaded', () => {
         let previewInterval = null;
         let previewIndex = 0;
 
+        let hoverIframe = null;
+        let hoverTimeout = null;
+
         card.addEventListener('mouseenter', () => {
             const entry = galleryData[folder];
-            if (!entry || !entry.images || entry.images.length < 2) return;
-            const images = entry.images;
-            const step = Math.max(1, Math.floor(images.length / 4));
-            const previews = [];
-            for (let i = 0; i < images.length && previews.length < 4; i += step) {
-                previews.push(images[i]);
+            if (!entry) return;
+
+            // If card has a trailer, play it Netflix-style after a short delay
+            if (entry.trailer && entry.trailer.includes('youtube.com')) {
+                hoverTimeout = setTimeout(() => {
+                    const videoId = entry.trailer.split('/embed/')[1]?.split('?')[0];
+                    if (!videoId) return;
+                    hoverIframe = document.createElement('iframe');
+                    hoverIframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&mute=1&controls=0&showinfo=0&rel=0&modestbranding=1&cc_load_policy=3&iv_load_policy=3&loop=1&playlist=' + videoId;
+                    hoverIframe.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;border:none;z-index:1;pointer-events:none;';
+                    hoverIframe.allow = 'autoplay';
+                    hoverIframe.setAttribute('frameborder', '0');
+                    card.appendChild(hoverIframe);
+                }, 600);
+            } else if (entry.images && entry.images.length >= 2) {
+                // Fall back to image cycling for cards without trailers
+                const images = entry.images;
+                const step = Math.max(1, Math.floor(images.length / 4));
+                const previews = [];
+                for (let i = 0; i < images.length && previews.length < 4; i += step) {
+                    previews.push(images[i]);
+                }
+                previewIndex = 0;
+                img.style.transition = 'opacity 0.3s ease';
+                previewInterval = setInterval(() => {
+                    previewIndex = (previewIndex + 1) % previews.length;
+                    img.style.opacity = '0';
+                    setTimeout(() => {
+                        img.src = previews[previewIndex];
+                        img.style.opacity = '1';
+                    }, 300);
+                }, 1800);
             }
-            previewIndex = 0;
-            img.style.transition = 'opacity 0.3s ease';
-            previewInterval = setInterval(() => {
-                previewIndex = (previewIndex + 1) % previews.length;
-                img.style.opacity = '0';
-                setTimeout(() => {
-                    img.src = previews[previewIndex];
-                    img.style.opacity = '1';
-                }, 300);
-            }, 1800);
         });
 
         card.addEventListener('mouseleave', () => {
+            if (hoverTimeout) {
+                clearTimeout(hoverTimeout);
+                hoverTimeout = null;
+            }
+            if (hoverIframe) {
+                hoverIframe.remove();
+                hoverIframe = null;
+            }
             if (previewInterval) {
                 clearInterval(previewInterval);
                 previewInterval = null;
