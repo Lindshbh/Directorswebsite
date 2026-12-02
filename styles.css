@@ -1856,7 +1856,7 @@ img { max-width: 100%; display: block; }
 }
 .name-block {
     text-align: center;
-    padding: 32px 24px 16px;
+    padding: 48px 24px 16px;
     background: var(--bg);
 }
 .hero-name-large {
