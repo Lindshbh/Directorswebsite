@@ -735,14 +735,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 previews.push(images[i]);
             }
             previewIndex = 0;
+            img.style.transition = 'opacity 0.3s ease';
             previewInterval = setInterval(() => {
                 previewIndex = (previewIndex + 1) % previews.length;
-                img.style.opacity = '0.7';
+                img.style.opacity = '0';
                 setTimeout(() => {
                     img.src = previews[previewIndex];
                     img.style.opacity = '1';
-                }, 150);
-            }, 1200);
+                }, 300);
+            }, 1800);
         });
 
         card.addEventListener('mouseleave', () => {
