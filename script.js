@@ -805,14 +805,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Scroll reveal - fade in sections as they enter viewport
 document.addEventListener('DOMContentLoaded', () => {
-    const revealEls = document.querySelectorAll('.bio-block, .filters, .featured-row, .section-divider, .card-grid, .rep-cta, .view-all-wrap');
+    const revealEls = document.querySelectorAll('.bio-block, .filters, .featured-row, .section-divider, .rep-cta, .view-all-wrap');
     revealEls.forEach(el => el.classList.add('scroll-reveal'));
-
-    // Also reveal individual cards with stagger
-    document.querySelectorAll('.film-card').forEach((card, i) => {
-        card.classList.add('scroll-reveal');
-        card.style.transitionDelay = (i % 4) * 0.1 + 's';
-    });
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -821,7 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0, rootMargin: '0px 0px 50px 0px' });
 
     document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
 });
