@@ -884,3 +884,31 @@ document.addEventListener('DOMContentLoaded', () => {
     if (bioReadMore) bioReadMore.addEventListener('click', openAbout);
     if (bioHeadshot) bioHeadshot.addEventListener('click', openAbout);
 });
+
+
+// Staggered card cascade animation
+document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.film-card');
+    
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Find this card's index among visible siblings
+                const allCards = [...entry.target.parentElement.querySelectorAll('.film-card')];
+                const visibleCards = allCards.filter(c => getComputedStyle(c).display !== 'none');
+                const idx = visibleCards.indexOf(entry.target);
+                const row = Math.floor(idx / 3);
+                const col = idx % 3;
+                const delay = (col * 0.12) + (row > 0 ? 0.05 : 0);
+                
+                setTimeout(() => {
+                    entry.target.classList.add('card-revealed');
+                }, delay * 1000);
+                
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0, rootMargin: '0px 0px 50px 0px' });
+    
+    cards.forEach(card => cardObserver.observe(card));
+});

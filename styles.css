@@ -2377,6 +2377,17 @@ img { max-width: 100%; display: block; }
     margin-top: 14px;
 }
 
+/* Card cascade animation */
+.film-card {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.film-card.card-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
 /* Scroll reveal animations */
 .scroll-reveal {
     opacity: 0;
