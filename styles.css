@@ -1912,7 +1912,7 @@ img { max-width: 100%; display: block; }
     display: block;
     width: 100%;
     max-width: none !important;
-    max-height: 55vh;
+    max-height: 65vh;
     object-fit: contain;
     border-radius: 0 !important;
     filter: none !important;
