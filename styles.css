@@ -553,7 +553,7 @@ img { max-width: 100%; display: block; }
    ======================================== */
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 14px;
     padding: 0;
 }
@@ -576,7 +576,7 @@ img { max-width: 100%; display: block; }
 
 .film-card img {
     width: 100%;
-    aspect-ratio: 5/3;
+    aspect-ratio: 4/3;
     object-fit: cover;
     display: block;
     filter: brightness(0.75) saturate(0.7);
@@ -624,7 +624,15 @@ img { max-width: 100%; display: block; }
 .featured-card:hover .card-play-icon {
     opacity: 1;
 }
-.card-grid.collapsed .film-card:nth-child(n+10) {
+.card-grid .film-card:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 2.5 / 1;
+}
+.card-grid .film-card:first-child img {
+    aspect-ratio: auto;
+    height: 100%;
+}
+.card-grid.collapsed .film-card:nth-child(n+11) {
     display: none;
 }
 .view-all-wrap {
@@ -702,7 +710,7 @@ img { max-width: 100%; display: block; }
 
 .card-placeholder {
     width: 100%;
-    aspect-ratio: 5/3;
+    aspect-ratio: 4/3;
     background: linear-gradient(135deg, #111, #1a1a1a);
     display: flex;
     align-items: center;
@@ -1869,17 +1877,11 @@ img { max-width: 100%; display: block; }
 .hero-fullbleed {
     position: relative;
     width: 100%;
-    height: calc(100vh - 160px);
-    max-height: 600px;
-    overflow: hidden;
     padding: 0 !important;
 }
 .hero-fullbleed .hero-video {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: center center;
+    display: block;
+    width: 100%;
     max-width: none !important;
     border-radius: 0 !important;
     filter: none !important;

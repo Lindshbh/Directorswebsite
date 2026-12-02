@@ -110,10 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     link.classList.toggle('filtered-in', cat === filter);
                 }
             });
-            // Show/hide featured row and divider based on filter
-            const featuredRow = document.querySelector('.featured-row');
+            // Section divider
             const sectionDivider = document.querySelector('.section-divider');
-            if (featuredRow) {
+            if (false) {
                 if (filter === 'all') {
                     featuredRow.style.display = '';
                     if (sectionDivider) sectionDivider.style.display = '';
