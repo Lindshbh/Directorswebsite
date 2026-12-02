@@ -577,7 +577,7 @@ img { max-width: 100%; display: block; }
 
 .film-card img {
     width: 100%;
-    aspect-ratio: 16/10;
+    aspect-ratio: 4/3;
     object-fit: cover;
     display: block;
     filter: brightness(0.75) saturate(0.7);
@@ -652,7 +652,7 @@ img { max-width: 100%; display: block; }
 }
 .card-grid .film-card:first-child {
     grid-column: 1 / -1;
-    aspect-ratio: 3 / 1;
+    aspect-ratio: 2.5 / 1;
 }
 .card-grid .film-card:first-child img {
     aspect-ratio: auto;
@@ -690,16 +690,17 @@ img { max-width: 100%; display: block; }
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 14px 12px 10px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    padding: 20px 12px 10px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.92));
 }
 .card-title {
     font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 400;
+    font-size: 11px;
+    font-weight: 500;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--text);
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
 }
 .card-meta {
     display: flex;
@@ -736,7 +737,7 @@ img { max-width: 100%; display: block; }
 
 .card-placeholder {
     width: 100%;
-    aspect-ratio: 16/10;
+    aspect-ratio: 4/3;
     background: linear-gradient(135deg, #111, #1a1a1a);
     display: flex;
     align-items: center;
