@@ -9,7 +9,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let galleryData = {};
     fetch('gallery-data.json')
         .then(r => r.json())
-        .then(data => { galleryData = data; })
+        .then(data => {
+            galleryData = data;
+            // Add play icon to cards that have trailers
+            document.querySelectorAll('.film-card, .featured-card').forEach(card => {
+                const folder = card.getAttribute('data-folder');
+                if (folder && data[folder] && data[folder].trailer) {
+                    const icon = document.createElement('div');
+                    icon.className = 'card-play-icon';
+                    icon.innerHTML = '&#9654;';
+                    card.appendChild(icon);
+                }
+            });
+        })
         .catch(() => {});
 
     // ==========================================
