@@ -603,7 +603,7 @@ img { max-width: 100%; display: block; }
 
 .card-play-icon {
     position: absolute;
-    top: 10px;
+    top: 14px;
     right: 10px;
     width: 20px;
     height: 20px;
@@ -2301,6 +2301,7 @@ img { max-width: 100%; display: block; }
         height: auto;
         max-height: none;
         overflow: visible;
+        position: relative;
     }
     .hero-fullbleed .hero-video {
         position: relative;
@@ -2308,6 +2309,11 @@ img { max-width: 100%; display: block; }
         width: 100%;
         height: auto;
         object-fit: contain;
+    }
+    .hero-fullbleed .sound-toggle {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
     }
     .hero-fullbleed .hero-content {
         padding-bottom: 24px;
