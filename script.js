@@ -88,6 +88,18 @@ document.addEventListener('DOMContentLoaded', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             const filter = btn.dataset.filter;
+            // Expand grid when filtering
+            const fg = document.getElementById('filmGrid');
+            const vw = document.getElementById('viewAllWrap');
+            if (fg) fg.classList.remove('collapsed');
+            if (vw) {
+                if (filter === 'all') {
+                    fg.classList.add('collapsed');
+                    vw.classList.remove('hidden');
+                } else {
+                    vw.classList.add('hidden');
+                }
+            }
             filmLinks.forEach(link => {
                 if (filter === 'all') {
                     link.classList.remove('filtered-out');
@@ -716,6 +728,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+});
+
+// View All button - show first 8 cards, expand on click
+document.addEventListener('DOMContentLoaded', () => {
+    const filmGrid = document.getElementById('filmGrid');
+    const viewAllBtn = document.getElementById('viewAllBtn');
+    const viewAllWrap = document.getElementById('viewAllWrap');
+    if (filmGrid && viewAllBtn) {
+        filmGrid.classList.add('collapsed');
+        viewAllBtn.addEventListener('click', () => {
+            filmGrid.classList.remove('collapsed');
+            viewAllWrap.classList.add('hidden');
+        });
+    }
 });
 
 // Lazy-load hero video after page renders, then fade in
