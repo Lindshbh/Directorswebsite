@@ -707,10 +707,12 @@ img { max-width: 100%; display: block; }
     align-items: center;
     gap: 8px;
     margin-top: 4px;
+    opacity: 1;
 }
 .card-year {
     font-size: 10px;
-    color: var(--text-muted);
+    color: var(--text);
+    opacity: 0.8;
 }
 .card-cat {
     font-size: 8px;
@@ -719,7 +721,7 @@ img { max-width: 100%; display: block; }
     padding: 2px 8px;
     border-radius: 10px;
     border: 1px solid;
-    opacity: 0.7;
+    opacity: 0.9;
 }
 .card-post {
     font-size: 8px;
