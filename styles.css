@@ -690,7 +690,7 @@ img { max-width: 100%; display: block; }
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 20px 12px 10px;
+    padding: 24px 12px 12px;
     background: linear-gradient(transparent, rgba(0,0,0,0.92));
 }
 .card-title {
@@ -705,9 +705,10 @@ img { max-width: 100%; display: block; }
 .card-meta {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-top: 4px;
     opacity: 1;
+    flex-wrap: wrap;
 }
 .card-year {
     font-size: 10px;
