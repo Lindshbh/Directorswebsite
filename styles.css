@@ -2218,11 +2218,11 @@ img { max-width: 100%; display: block; }
 /* Mobile hero fixes */
 @media (max-width: 900px) {
     .hero-fullbleed {
-        height: 60vh;
-        height: 60dvh;
+        height: 45vh;
+        height: 45dvh;
     }
     .hero-fullbleed .hero-video {
-        object-fit: contain;
+        object-fit: cover;
         background: #050505;
     }
     .hero-fullbleed .hero-content {
