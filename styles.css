@@ -1947,7 +1947,7 @@ img { max-width: 100%; display: block; }
     display: block;
     width: 100%;
     max-width: none !important;
-    max-height: 82vh;
+    max-height: 72vh;
     object-fit: contain;
     border-radius: 0 !important;
     filter: none !important;
@@ -1981,7 +1981,7 @@ img { max-width: 100%; display: block; }
 }
 .name-block {
     text-align: center;
-    padding: 40px 24px 24px;
+    padding: 20px 24px 12px;
     background: var(--bg);
 }
 .hero-name-large {
