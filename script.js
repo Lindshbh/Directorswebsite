@@ -69,25 +69,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const filmLinks = document.querySelectorAll('.film-card, .featured-card');
 
     filterBtns.forEach(btn => {
-        // Hover preview: dim non-matching cards
+        // Hover preview: show only matching cards
         btn.addEventListener('mouseenter', () => {
             const filter = btn.dataset.filter;
             if (filter === 'all') return;
             filmLinks.forEach(link => {
                 const cat = link.getAttribute('data-cat');
-                link.style.opacity = cat === filter ? '1' : '0.2';
+                link.style.opacity = cat === filter ? '1' : '0.05';
                 link.style.transition = 'opacity 0.3s ease';
             });
         });
         btn.addEventListener('mouseleave', () => {
-            filmLinks.forEach(link => {
-                link.style.opacity = '';
-            });
+            // Only reset if no pill is actively clicked
+            const activePill = document.querySelector('.filters .pill.active');
+            if (!activePill) {
+                filmLinks.forEach(link => {
+                    link.style.opacity = '';
+                });
+            }
         });
         btn.addEventListener('click', () => {
+            const wasActive = btn.classList.contains('active');
             filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const filter = btn.dataset.filter;
+            // Toggle: if was active, deselect (show all); otherwise activate
+            const filter = wasActive ? 'all' : btn.dataset.filter;
+            if (!wasActive) btn.classList.add('active');
             // Expand grid when filtering
             const fg = document.getElementById('filmGrid');
             const vw = document.getElementById('viewAllWrap');

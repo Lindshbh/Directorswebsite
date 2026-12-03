@@ -628,6 +628,7 @@ img { max-width: 100%; display: block; }
 }
 
 .card-play-icon {
+    display: none;
     position: absolute;
     top: 14px;
     right: 10px;
@@ -648,6 +649,7 @@ img { max-width: 100%; display: block; }
 }
 .film-card:hover .card-play-icon,
 .featured-card:hover .card-play-icon {
+    display: none;
     opacity: 1;
 }
 .card-grid .film-card:first-child {
