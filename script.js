@@ -131,7 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const cat = card.getAttribute('data-cat');
 
             projectTitle.textContent = title;
-            projectTags.innerHTML = '<button class="pill project-home-pill">Home</button><span class="pill pill-active">Director</span><span class="pill pill-active">' + cat.charAt(0).toUpperCase() + cat.slice(1) + '</span>';
+            // Default pills - overridden if gallery data exists
+            projectTags.innerHTML = '<span class="pill pill-active">Director</span><span class="pill pill-active">' + cat.charAt(0).toUpperCase() + cat.slice(1) + '</span>';
 
             // Load gallery
             projectGallery.innerHTML = '';
@@ -144,6 +145,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 const role = entry.role || 'Director';
                 const network = entry.network || cat.charAt(0).toUpperCase() + cat.slice(1);
                 const year = entry.year || card.querySelector('.card-year')?.textContent || '';
+
+                // Build role pills from actual data
+                var rolePills = role.split(" / ").map(function(r) {
+                    return '<span class="pill pill-active">' + r.trim() + '</span>';
+                }).join('');
+                var catLabel = cat.charAt(0).toUpperCase() + cat.slice(1);
+                projectTags.innerHTML = rolePills + '<span class="pill pill-active">' + catLabel + '</span>';
+
 
                 // Hero still - only show if no trailer (trailer replaces it)
                 if (images.length > 0 && !trailer) {
@@ -160,8 +169,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 infoHTML += '<span class="project-info-year">' + year + '</span>';
                 infoHTML += '<span class="project-info-sep">&middot;</span>';
                 infoHTML += '<span class="project-info-network">' + network + '</span>';
-                infoHTML += '<span class="project-info-sep">&middot;</span>';
-                infoHTML += '<span class="project-info-role">' + role + '</span>';
                 infoHTML += '</div>';
                 if (logline) {
                     infoHTML += '<p class="project-info-logline">' + logline + '</p>';
