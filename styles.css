@@ -1943,7 +1943,7 @@ img { max-width: 100%; display: block; }
     display: block;
     width: 100%;
     max-width: none !important;
-    max-height: 65vh;
+    max-height: 75vh;
     object-fit: contain;
     border-radius: 0 !important;
     filter: none !important;
