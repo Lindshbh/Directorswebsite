@@ -2470,8 +2470,9 @@ img { max-width: 100%; display: block; }
 .carousel-inner img {
     position: absolute;
     width: 260px;
-    height: 340px;
-    object-fit: cover;
+    height: auto;
+    max-height: 340px;
+    object-fit: contain;
     border-radius: 6px;
     backface-visibility: hidden;
     box-shadow: 0 10px 40px rgba(0,0,0,0.6);
@@ -2497,7 +2498,8 @@ img { max-width: 100%; display: block; }
     }
     .carousel-inner img {
         width: 180px;
-        height: 240px;
+        height: auto;
+        max-height: 240px;
     }
 }
 
