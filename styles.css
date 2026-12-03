@@ -667,6 +667,8 @@ img { max-width: 100%; display: block; }
 .view-all-wrap {
     text-align: center;
     padding: 32px 0 0;
+    display: flex;
+    justify-content: center;
 }
 .view-all-btn {
     font-family: var(--font-mono);
