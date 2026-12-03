@@ -2447,12 +2447,14 @@ img { max-width: 100%; display: block; }
 /* 3D Spinning Carousel for stills */
 .project-stills-scroll {
     perspective: 1200px;
-    height: 420px;
+    height: 480px;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: visible;
+    overflow: hidden;
     position: relative;
+    margin-top: 32px;
+    margin-bottom: 32px;
 }
 .carousel-inner {
     position: relative;
@@ -2484,7 +2486,9 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 768px) {
     .project-stills-scroll {
-        height: 320px;
+        height: 340px;
+        margin-top: 24px;
+        margin-bottom: 24px;
     }
     .carousel-inner {
         width: 180px;
