@@ -873,7 +873,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
     
-    if (bioReadMore) bioReadMore.addEventListener('click', openAbout);
+    if (bioReadMore) {
+        bioReadMore.addEventListener('click', openAbout);
+        bioReadMore.addEventListener('mouseenter', () => {
+            if (headshot) headshot.style.filter = 'grayscale(0%) contrast(1)';
+        });
+        bioReadMore.addEventListener('mouseleave', () => {
+            if (headshot) headshot.style.filter = '';
+        });
+    }
     if (bioHeadshot) bioHeadshot.addEventListener('click', openAbout);
 });
 
