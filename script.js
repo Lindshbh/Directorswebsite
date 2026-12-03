@@ -189,18 +189,25 @@ document.addEventListener('DOMContentLoaded', () => {
                     projectGallery.appendChild(videoWrap);
                 }
 
-                // Add images as horizontal scrolling strip
+                // Add images as 3D spinning carousel
                 if (images && images.length > 0) {
-                    const scrollStrip = document.createElement('div');
-                    scrollStrip.className = 'project-stills-scroll';
-                    images.forEach(imgSrc => {
+                    const carouselWrap = document.createElement('div');
+                    carouselWrap.className = 'project-stills-scroll';
+                    const carouselInner = document.createElement('div');
+                    carouselInner.className = 'carousel-inner';
+                    const count = Math.min(images.length, 10);
+                    const radius = count <= 4 ? 280 : count <= 6 ? 350 : 420;
+                    const angleStep = 360 / count;
+                    for (let i = 0; i < count; i++) {
                         const img = document.createElement('img');
-                        img.src = imgSrc;
+                        img.src = images[i];
                         img.alt = title + ' - production still';
                         img.loading = 'lazy';
-                        scrollStrip.appendChild(img);
-                    });
-                    projectGallery.appendChild(scrollStrip);
+                        img.style.transform = 'rotateY(' + (angleStep * i) + 'deg) translateZ(' + radius + 'px)';
+                        carouselInner.appendChild(img);
+                    }
+                    carouselWrap.appendChild(carouselInner);
+                    projectGallery.appendChild(carouselWrap);
                 }
                 // Add blur-to-sharp loading effect
                 projectGallery.querySelectorAll('img').forEach(img => {
