@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 200);
 
             // Close any inline preview
-            if (activePreview) {
+            if (typeof activePreview !== "undefined" && activePreview) {
                 activePreview.classList.remove('active');
                 activePreview.innerHTML = '';
                 activePreview = null;
