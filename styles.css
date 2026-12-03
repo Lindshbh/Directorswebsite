@@ -2462,7 +2462,7 @@ img { max-width: 100%; display: block; }
     width: 340px;
     height: 420px;
     transform-style: preserve-3d;
-    animation: carouselSpin 25s linear infinite;
+    animation: carouselSpin 50s linear infinite;
 }
 .carousel-inner:hover {
     animation-play-state: paused;
