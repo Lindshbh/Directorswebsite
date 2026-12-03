@@ -145,8 +145,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const network = entry.network || cat.charAt(0).toUpperCase() + cat.slice(1);
                 const year = entry.year || card.querySelector('.card-year')?.textContent || '';
 
-                // Hero still (first image, displayed large)
-                if (images.length > 0) {
+                // Hero still - only show if no trailer (trailer replaces it)
+                if (images.length > 0 && !trailer) {
                     const heroWrap = document.createElement('div');
                     heroWrap.className = 'project-hero-still';
                     heroWrap.innerHTML = '<img src="' + images[0] + '" alt="' + title + '">';
