@@ -143,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     const projectOverlay = document.getElementById('projectOverlay');
     const projectClose = document.getElementById('projectClose');
+    const projectBackBtn = document.getElementById('projectBackBtn');
     const projectTitle = document.getElementById('projectTitle');
     const projectTags = document.getElementById('projectTags');
     const projectGallery = document.getElementById('projectGallery');
@@ -236,6 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Add back-to-top button at end of gallery
                 const topBtn = document.createElement('button');
                 topBtn.className = 'gallery-top-btn';
+                topBtn.className = 'project-top-btn';
                 topBtn.textContent = '↑ Back to Top';
                 topBtn.addEventListener('click', () => {
                     projectOverlay.scrollTo({ top: 0, behavior: 'smooth' });
@@ -243,6 +245,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 projectGallery.appendChild(topBtn);
             } else {
                 projectGallery.innerHTML = '<p style="text-align:center;color:#4a4640;font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:80px 0;">Gallery coming soon</p>';
+            }
+
+            // Back button closes overlay
+            if (projectBackBtn) {
+                projectBackBtn.onclick = () => closeProject();
             }
 
             // Make Home pill clickable
