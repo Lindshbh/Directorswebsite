@@ -1189,7 +1189,7 @@ img { max-width: 100%; display: block; }
     padding: 0 clamp(16px, 3vw, 48px) 120px;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 16px;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -1200,7 +1200,8 @@ img { max-width: 100%; display: block; }
 .project-video {
     width: 100%;
     aspect-ratio: 16/9;
-    margin-bottom: 4px;
+    margin-top: 8px;
+    margin-bottom: 8px;
     border-radius: 4px;
     overflow: hidden;
     background: #000;
@@ -2410,7 +2411,7 @@ img { max-width: 100%; display: block; }
     display: block;
 }
 .project-info {
-    padding: 28px 0 24px;
+    padding: 32px 0 28px;
     max-width: 700px;
 }
 .project-info-meta {
@@ -2432,10 +2433,45 @@ img { max-width: 100%; display: block; }
 }
 .project-info-logline {
     font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.8;
     color: var(--text-dim);
-    margin-top: 14px;
+    margin-top: 16px;
+}
+
+
+/* Horizontal scrolling stills gallery */
+.project-stills-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 0 16px;
+    scrollbar-width: none;
+}
+.project-stills-scroll::-webkit-scrollbar {
+    display: none;
+}
+.project-stills-scroll img {
+    flex: 0 0 auto;
+    height: 320px;
+    width: auto;
+    object-fit: cover;
+    border-radius: 4px;
+    scroll-snap-align: start;
+    cursor: pointer;
+    filter: brightness(0.9);
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+.project-stills-scroll img:hover {
+    filter: brightness(1);
+    transform: scale(1.02);
+}
+@media (max-width: 768px) {
+    .project-stills-scroll img {
+        height: 200px;
+    }
 }
 
 /* Card cascade animation */

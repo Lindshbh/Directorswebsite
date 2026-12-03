@@ -214,50 +214,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     projectGallery.appendChild(videoWrap);
                 }
 
-                // Add images — use layout if available, otherwise flat grid
-                if (entry.layout) {
-                    entry.layout.forEach(block => {
-                        if (block.type === 'wide') {
-                            const wrap = document.createElement('div');
-                            wrap.className = 'gallery-wide';
-                            const img = document.createElement('img');
-                            img.src = block.src;
-                            img.alt = title + ' - production still';
-                            img.loading = 'lazy';
-                            wrap.appendChild(img);
-                            projectGallery.appendChild(wrap);
-                        } else if (block.type === 'pair') {
-                            const wrap = document.createElement('div');
-                            wrap.className = 'gallery-pair';
-                            block.src.forEach(s => {
-                                const img = document.createElement('img');
-                                img.src = s;
-                                img.alt = title + ' - production still';
-                                img.loading = 'lazy';
-                                wrap.appendChild(img);
-                            });
-                            projectGallery.appendChild(wrap);
-                        } else if (block.type === 'trio') {
-                            const wrap = document.createElement('div');
-                            wrap.className = 'gallery-trio';
-                            block.src.forEach(s => {
-                                const img = document.createElement('img');
-                                img.src = s;
-                                img.alt = title + ' - production still';
-                                img.loading = 'lazy';
-                                wrap.appendChild(img);
-                            });
-                            projectGallery.appendChild(wrap);
-                        }
-                    });
-                } else {
+                // Add images as horizontal scrolling strip
+                if (images && images.length > 0) {
+                    const scrollStrip = document.createElement('div');
+                    scrollStrip.className = 'project-stills-scroll';
                     images.forEach(imgSrc => {
                         const img = document.createElement('img');
                         img.src = imgSrc;
                         img.alt = title + ' - production still';
                         img.loading = 'lazy';
-                        projectGallery.appendChild(img);
+                        scrollStrip.appendChild(img);
                     });
+                    projectGallery.appendChild(scrollStrip);
                 }
                 // Add blur-to-sharp loading effect
                 projectGallery.querySelectorAll('img').forEach(img => {
