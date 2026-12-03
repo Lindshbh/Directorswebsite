@@ -2448,7 +2448,7 @@ img { max-width: 100%; display: block; }
 /* 3D Spinning Carousel for stills */
 .project-stills-scroll {
     perspective: 1200px;
-    height: 480px;
+    height: 580px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2459,8 +2459,8 @@ img { max-width: 100%; display: block; }
 }
 .carousel-inner {
     position: relative;
-    width: 260px;
-    height: 340px;
+    width: 340px;
+    height: 420px;
     transform-style: preserve-3d;
     animation: carouselSpin 25s linear infinite;
 }
@@ -2469,9 +2469,9 @@ img { max-width: 100%; display: block; }
 }
 .carousel-inner img {
     position: absolute;
-    width: 260px;
+    width: 340px;
     height: auto;
-    max-height: 340px;
+    max-height: 420px;
     object-fit: contain;
     border-radius: 6px;
     backface-visibility: hidden;
@@ -2488,18 +2488,18 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 768px) {
     .project-stills-scroll {
-        height: 340px;
+        height: 420px;
         margin-top: 24px;
         margin-bottom: 24px;
     }
     .carousel-inner {
-        width: 180px;
-        height: 240px;
+        width: 240px;
+        height: 300px;
     }
     .carousel-inner img {
-        width: 180px;
+        width: 240px;
         height: auto;
-        max-height: 240px;
+        max-height: 300px;
     }
 }
 

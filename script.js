@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const carouselInner = document.createElement('div');
                     carouselInner.className = 'carousel-inner';
                     const count = Math.min(images.length, 10);
-                    const radius = count <= 4 ? 280 : count <= 6 ? 350 : 420;
+                    const radius = count <= 4 ? 360 : count <= 6 ? 440 : 520;
                     const angleStep = 360 / count;
                     for (let i = 0; i < count; i++) {
                         const img = document.createElement('img');
