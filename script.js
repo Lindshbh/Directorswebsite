@@ -68,72 +68,46 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterBtns = document.querySelectorAll('.filters .pill');
     const filmLinks = document.querySelectorAll('.film-card, .featured-card');
 
-    filterBtns.forEach(btn => {
-        // Hover preview: show only matching cards
-        btn.addEventListener('mouseenter', () => {
-            const filter = btn.dataset.filter;
-            if (filter === 'all') return;
-            filmLinks.forEach(link => {
+    let activeFilter = null;
+
+    function applyFilter(filter) {
+        const fg = document.getElementById('filmGrid');
+        const vw = document.getElementById('viewAllWrap');
+        if (fg) fg.classList.remove('collapsed');
+
+        filmLinks.forEach(link => {
+            link.style.opacity = '';
+            link.style.transition = '';
+            if (!filter) {
+                link.style.display = '';
+            } else {
                 const cat = link.getAttribute('data-cat');
-                link.style.opacity = cat === filter ? '1' : '0.05';
-                link.style.transition = 'opacity 0.3s ease';
-            });
-        });
-        btn.addEventListener('mouseleave', () => {
-            // Only reset if no pill is actively clicked
-            const activePill = document.querySelector('.filters .pill.active');
-            if (!activePill) {
-                filmLinks.forEach(link => {
-                    link.style.opacity = '';
-                });
+                link.style.display = cat === filter ? '' : 'none';
             }
         });
+
+        if (vw) {
+            if (!filter) {
+                fg.classList.add('collapsed');
+                vw.classList.remove('hidden');
+            } else {
+                vw.classList.add('hidden');
+            }
+        }
+    }
+
+    filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const wasActive = btn.classList.contains('active');
             filterBtns.forEach(b => b.classList.remove('active'));
-            // Toggle: if was active, deselect (show all); otherwise activate
-            const filter = wasActive ? 'all' : btn.dataset.filter;
-            if (!wasActive) btn.classList.add('active');
-            // Expand grid when filtering
-            const fg = document.getElementById('filmGrid');
-            const vw = document.getElementById('viewAllWrap');
-            if (fg) fg.classList.remove('collapsed');
-            if (vw) {
-                if (filter === 'all') {
-                    fg.classList.add('collapsed');
-                    vw.classList.remove('hidden');
-                } else {
-                    vw.classList.add('hidden');
-                }
-            }
-            filmLinks.forEach(link => {
-                if (filter === 'all') {
-                    link.classList.remove('filtered-out');
-                    link.classList.remove('filtered-in');
-                } else {
-                    const cat = link.getAttribute('data-cat');
-                    link.classList.toggle('filtered-out', cat !== filter);
-                    link.classList.toggle('filtered-in', cat === filter);
-                }
-            });
-            // Section divider
-            const sectionDivider = document.querySelector('.section-divider');
-            if (false) {
-                if (filter === 'all') {
-                    featuredRow.style.display = '';
-                    if (sectionDivider) sectionDivider.style.display = '';
-                } else {
-                    // Show featured row only if it has cards matching the filter
-                    const featuredCards = featuredRow.querySelectorAll('.featured-card');
-                    let anyMatch = false;
-                    featuredCards.forEach(fc => {
-                        const fcat = fc.getAttribute('data-cat');
-                        fc.style.display = fcat === filter ? '' : 'none';
-                        if (fcat === filter) anyMatch = true;
-                    });
-                    featuredRow.style.display = anyMatch ? '' : 'none';
-                    if (sectionDivider) sectionDivider.style.display = anyMatch ? '' : 'none';
-                }
+
+            if (wasActive) {
+                activeFilter = null;
+                applyFilter(null);
+            } else {
+                activeFilter = btn.dataset.filter;
+                btn.classList.add('active');
+                applyFilter(activeFilter);
             }
         });
     });
