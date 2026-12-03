@@ -2440,37 +2440,28 @@ img { max-width: 100%; display: block; }
 }
 
 
-/* Horizontal scrolling stills gallery */
+/* Stills gallery - clean 2-column grid */
 .project-stills-scroll {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
     padding: 8px 0 16px;
-    scrollbar-width: none;
-}
-.project-stills-scroll::-webkit-scrollbar {
-    display: none;
 }
 .project-stills-scroll img {
-    flex: 0 0 auto;
-    height: 320px;
-    width: auto;
+    width: 100%;
+    aspect-ratio: 16/10;
     object-fit: cover;
     border-radius: 4px;
-    scroll-snap-align: start;
     cursor: pointer;
     filter: brightness(0.9);
-    transition: filter 0.3s ease, transform 0.3s ease;
+    transition: filter 0.3s ease;
 }
 .project-stills-scroll img:hover {
     filter: brightness(1);
-    transform: scale(1.02);
 }
 @media (max-width: 768px) {
-    .project-stills-scroll img {
-        height: 200px;
+    .project-stills-scroll {
+        grid-template-columns: 1fr;
     }
 }
 
