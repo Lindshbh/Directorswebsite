@@ -2445,61 +2445,30 @@ img { max-width: 100%; display: block; }
 }
 
 
-/* 3D Spinning Carousel for stills */
+/* Stills gallery - clean 2-column grid */
 .project-stills-scroll {
-    perspective: 1200px;
-    height: 580px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    position: relative;
-    margin-top: 32px;
-    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px 0 16px;
+    margin-top: 24px;
 }
-.carousel-inner {
-    position: relative;
-    width: 340px;
-    height: 420px;
-    transform-style: preserve-3d;
-    animation: carouselSpin 50s linear infinite;
-}
-.carousel-inner:hover {
-    animation-play-state: paused;
-}
-.carousel-inner img {
-    position: absolute;
-    width: 340px;
-    height: auto;
-    max-height: 420px;
-    object-fit: contain;
-    border-radius: 6px;
-    backface-visibility: hidden;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+.project-stills-scroll img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 4px;
     cursor: pointer;
+    filter: brightness(0.9);
     transition: filter 0.3s ease;
-    filter: brightness(0.85);
 }
-.carousel-inner img:hover {
-    filter: brightness(1.1);
-}
-@keyframes carouselSpin {
-    to { transform: rotateY(360deg); }
+.project-stills-scroll img:hover {
+    filter: brightness(1);
 }
 @media (max-width: 768px) {
     .project-stills-scroll {
-        height: 420px;
-        margin-top: 24px;
-        margin-bottom: 24px;
-    }
-    .carousel-inner {
-        width: 240px;
-        height: 300px;
-    }
-    .carousel-inner img {
-        width: 240px;
-        height: auto;
-        max-height: 300px;
+        grid-template-columns: 1fr;
     }
 }
 
