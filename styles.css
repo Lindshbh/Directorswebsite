@@ -577,7 +577,7 @@ img { max-width: 100%; display: block; }
 
 .film-card img {
     width: 100%;
-    aspect-ratio: 4/3;
+    aspect-ratio: 3/2.5;
     object-fit: cover;
     display: block;
     filter: brightness(0.75) saturate(0.7);
@@ -654,7 +654,7 @@ img { max-width: 100%; display: block; }
 }
 .card-grid .film-card:first-child {
     grid-column: 1 / -1;
-    aspect-ratio: 2.5 / 1;
+    aspect-ratio: 2.2 / 1;
 }
 .card-grid .film-card:first-child img {
     aspect-ratio: auto;
@@ -742,7 +742,7 @@ img { max-width: 100%; display: block; }
 
 .card-placeholder {
     width: 100%;
-    aspect-ratio: 4/3;
+    aspect-ratio: 3/2.5;
     background: linear-gradient(135deg, #111, #1a1a1a);
     display: flex;
     align-items: center;
