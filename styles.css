@@ -2115,15 +2115,15 @@ img { max-width: 100%; display: block; }
 }
 .bio-stat-num {
     font-family: var(--font-serif);
-    font-size: 22px;
+    font-size: 28px;
     color: var(--accent);
 }
 .bio-stat-label {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--text-dim);
     margin-top: 4px;
 }
 
